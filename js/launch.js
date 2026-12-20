@@ -113,7 +113,7 @@ async function claim(tx) {
   return r;
 }
 async function burn() {
-  if (state.busy || !state.rule || !state.rule.on || !state.session || !state.account) return;
+  if (state.busy || !state.open || !state.rule || !state.rule.on || !state.session || !state.account) return;
   const rule = state.rule, unit = 10n ** BigInt(rule.decimals), amount = BigInt(rule.per) * unit;
   if (state.bal !== null && state.bal < amount) { say('#burn-say', `This wallet holds ${num(Number(state.bal / unit))} $${esc(rule.ticker)}; a launch credit takes ${num(rule.per)}.`, 'bad'); return; }
   state.busy = true; paint();
@@ -168,7 +168,7 @@ function paint() {
   $('#mode').textContent = state.open ? 'Open' : 'Not open yet';
   $('#closed').hidden = state.open;
   $('#closed-why').textContent = rule && rule.on
-    ? 'The token is live and you can link and burn already. Replies start launching when the launcher is switched on; until then a reply is answered with a notice and uses no credit.'
+    ? 'The token is live. Burning for launch credits opens together with the launcher, so no burn happens before a credit can be kept and spent. You can link your X account already.'
     : `Launching by reply opens when $${ticker} has a contract address and the launcher is switched on. You can link your X account already.`;
   const signin = $('#signin');
   signin.textContent = !state.account ? 'Connect Wallet' : signed ? 'Signed In' : 'Sign In';
@@ -184,9 +184,10 @@ function paint() {
   $('#credit-state').textContent = state.credits ? `${state.credits.left} ${state.credits.left === 1 ? 'credit' : 'credits'}` : 'no credits';
   const b = $('#burn-act');
   b.textContent = state.busy ? 'Waiting For The Wallet' : `Burn ${num(per)} $${ticker}`;
-  b.disabled = state.busy || !signed || !rule || !rule.on;
+  // burning waits for the launcher: until it is open the server has no lasting place to keep a credit
+  b.disabled = state.busy || !signed || !rule || !rule.on || !state.open;
   paintPipe();
-  if (!$('#burn-say').textContent) say('#burn-say', !rule || !rule.on ? `$${esc(ticker)} has no contract address yet, so there is nothing to burn.` : !signed ? 'Sign in above to burn and to see your credits.' : '');
+  if (!$('#burn-say').textContent) say('#burn-say', !rule || !rule.on ? `$${esc(ticker)} has no contract address yet, so there is nothing to burn.` : !state.open ? 'Burning opens when the launcher is switched on. Nothing can be burned before then.' : !signed ? 'Sign in above to burn and to see your credits.' : '');
 }
 
 /* the pipeline: each step lit from what this page has read; the first one not done yet pulses */
