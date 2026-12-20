@@ -1,0 +1,14 @@
+# Anchored patterns only. On Vercel an unanchored pattern matches at every depth.
+# Deployed on purpose: /api /data /js /css /img /fonts /media /vendor, the root pages and /legal /notes,
+# icons, og.png, robots.txt, sitemap.xml, site.webmanifest, vercel.json, package.json.
+/contracts
+/tools
+/reference
+/docs
+/.env*
+/node_modules
+/README.md
+/SPEC.md
+/.git
+/lib
+/marketing

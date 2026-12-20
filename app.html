@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · App</title>
+  <meta name="description" content="Scan every Robinhood stock token pool, quote a flash cycle exactly and run it from your wallet with zero capital. The protocol keeps 10% of the profit.">
+  <link rel="canonical" href="https://claudeus.app/app">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · App">
+  <meta property="og:description" content="Scan every Robinhood stock token pool, quote a flash cycle exactly and run it from your wallet with zero capital. The protocol keeps 10% of the profit.">
+  <meta property="og:url" content="https://claudeus.app/app">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · App">
+  <meta name="twitter:description" content="Scan every Robinhood stock token pool, quote a flash cycle exactly and run it from your wallet with zero capital. The protocol keeps 10% of the profit.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body data-page="app" data-ground="pink">
+  <header data-shell="nav"></header>
+  <main id="main" class="app-page">
+    <h1 class="sr-only">Claudeus App: scan, quote and run flash cycles</h1>
+
+    <section class="app-shell ts-section" aria-label="Arbitrage desk">
+      <div class="app-field dot-grid dot-grid--framed ts-container">
+        <span class="os-label app-field__label" aria-hidden="true">CLDS.OS1</span>
+        <div class="app-field__art" aria-hidden="true">
+          <img class="app-blob app-blob--a" src="/img/ts/dither-blob-3.png" width="4096" height="4096" alt="">
+          <img class="app-blob app-blob--b" src="/img/ts/dither-blob-1.png" width="4096" height="4096" alt="">
+          <img class="app-blob app-blob--c" src="/img/ts/dither-blob-2.png" width="4096" height="4096" alt="">
+        </div>
+
+        <!-- top bar: stock picker, live mid, spread strip, engine status, block -->
+        <div class="os-window os-window--white app-top" data-app="top">
+          <div class="os-window__bar">
+            <span class="os-window__title">Market.Live</span>
+            <span class="os-window__meta" data-app="source">reading</span>
+          </div>
+          <div class="os-window__frame">
+            <div class="os-window__body app-top__body">
+              <button class="app-pick" type="button" data-app="pick" aria-haspopup="dialog" aria-expanded="false">
+                <span class="app-pick__logo" data-app="pick-logo" aria-hidden="true"></span>
+                <span class="app-pick__text">
+                  <span class="app-pick__sym" data-app="pick-sym">Pick A Stock</span>
+                  <span class="app-pick__sub" data-app="pick-sub">40 stocks</span>
+                </span>
+                <svg class="app-pick__caret" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 3h8L5 8z" fill="currentColor"/></svg>
+              </button>
+              <div class="app-top__stat">
+                <span class="app-top__label">Mid</span>
+                <span class="app-top__value t-num live is-loading" data-app="mid">reading</span>
+              </div>
+              <div class="app-top__strip">
+                <div class="app-top__strip-head">
+                  <span class="app-top__label">Pools</span>
+                  <span class="app-top__spread t-num" data-app="spread">--</span>
+                </div>
+                <div class="strip" data-app="strip" role="img" aria-label="Pool prices between the lowest and the highest">
+                  <span class="strip__line"></span>
+                </div>
+                <div class="strip__ends t-num"><span data-app="strip-min">--</span><span data-app="strip-max">--</span></div>
+              </div>
+              <div class="app-top__stat app-top__engine">
+                <span class="app-top__label">Engine</span>
+                <span class="engine-pill" data-app="engine-pill"><span class="engine-pill__dot" aria-hidden="true"></span><span data-app="engine-state">Engine live</span></span>
+              </div>
+              <div class="app-top__stat app-top__block">
+                <span class="app-top__label">Block</span>
+                <span class="app-top__value t-num live is-loading" data-app="block">reading</span>
+                <span class="app-top__ago t-num" data-app="block-ago"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- pulse: edge gauge, route flow, session sparklines, spread heat strip (js/pulse.js) -->
+        <div class="os-window os-window--dark app-pulse" data-pulse>
+          <div class="os-window__bar">
+            <span class="os-window__title">Market.Pulse</span>
+            <span class="os-window__meta" data-pulse="meta">waiting for the first read</span>
+          </div>
+          <div class="os-window__frame">
+            <div class="os-window__body app-pulse__body">
+              <figure class="pulse-gauge">
+                <svg viewBox="0 0 200 138" data-pulse="gauge" role="img" aria-label="Edge after pool fees"></svg>
+                <figcaption class="pulse-cap"><span class="pulse-label">Edge after fees</span><span data-pulse="gauge-cap">reading</span></figcaption>
+              </figure>
+              <figure class="pulse-flow">
+                <svg viewBox="0 0 440 96" data-pulse="flow" role="img" aria-label="The selected route"></svg>
+                <figcaption class="pulse-cap"><span class="pulse-label">Route path</span><span data-pulse="flow-cap">reading</span></figcaption>
+              </figure>
+              <div class="pulse-sparks">
+                <div class="pulse-spark">
+                  <span class="pulse-label">Open gaps</span>
+                  <span class="pulse-spark__v t-num" data-pulse="open-v">--</span>
+                  <svg viewBox="0 0 160 40" preserveAspectRatio="none" data-pulse="open-line" aria-hidden="true"></svg>
+                </div>
+                <div class="pulse-spark">
+                  <span class="pulse-label">Widest route</span>
+                  <span class="pulse-spark__v t-num" data-pulse="edge-v">--</span>
+                  <svg viewBox="0 0 160 40" preserveAspectRatio="none" data-pulse="edge-line" aria-hidden="true"></svg>
+                </div>
+              </div>
+              <div class="pulse-heat">
+                <div class="pulse-heat__head"><span class="pulse-label">Spread across pools, every stock (bps)</span><span class="pulse-heat__key"><i class="ph-key ph-key--open" aria-hidden="true"></i>gap open</span></div>
+                <div class="pulse-heat__row" data-pulse="heat"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-grid">
+          <!-- left: the big card with tabs -->
+          <div class="app-col app-col--main">
+            <div class="os-window os-window--white app-card">
+              <div class="os-window__bar">
+                <span class="os-window__title">Cycle.Desk</span>
+                <span class="os-window__meta">flash, no capital</span>
+              </div>
+              <div class="os-window__frame">
+                <div class="os-window__body app-card__body">
+                  <div class="app-tabs-row">
+                    <div class="app-tabs" role="tablist" aria-label="Desk">
+                      <button class="app-tab" type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="true" data-tab="scan">Scan</button>
+                      <button class="app-tab" type="button" role="tab" id="tab-route" aria-controls="panel-route" aria-selected="false" tabindex="-1" data-tab="route">Route</button>
+                      <button class="app-tab" type="button" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false" tabindex="-1" data-tab="run">Run</button>
+                    </div>
+                    <span class="app-tabs-note">Fee 10% of profit · 0 on a loss</span>
+                  </div>
+
+                  <!-- SCAN -->
+                  <div class="app-panel" role="tabpanel" id="panel-scan" aria-labelledby="tab-scan" data-panel="scan">
+                    <div class="scan-head">
+                      <p class="scan-sum"><span class="t-num live is-loading" data-app="open-count">reading</span> <span data-app="scan-note">stocks with an open gap at mid</span></p>
+                      <label class="app-check"><input type="checkbox" data-app="open-only"><span>Open only</span></label>
+                    </div>
+                    <div class="scan-wrap">
+                      <table class="scan">
+                        <caption class="sr-only">Every stock token, its pools, spread and best route. Select a row to open its routes.</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" data-sort="symbol" aria-sort="none"><button type="button">Stock</button></th>
+                            <th scope="col" class="c-pools" data-sort="pools" aria-sort="none"><button type="button">Pools</button></th>
+                            <th scope="col" class="c-spread" data-sort="spread" aria-sort="none"><button type="button">Spread</button></th>
+                            <th scope="col" class="c-route">Best route</th>
+                            <th scope="col" class="c-edge" data-sort="edge" aria-sort="descending"><button type="button">Net edge</button></th>
+                            <th scope="col" class="c-status" data-sort="status" aria-sort="none"><button type="button">Status</button></th>
+                          </tr>
+                        </thead>
+                        <tbody data-app="scan-body">
+                          <tr class="scan__loading"><td colspan="6"><span class="live is-loading">Reading 107 pools in one call</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="app-fine">Net edge is the mid price gap after pool fees. It is a signal, not a quote: thin pools can show an edge that no size can capture. Open a stock to get an exact engine quote.</p>
+                  </div>
+
+                  <!-- ROUTE -->
+                  <div class="app-panel" role="tabpanel" id="panel-route" aria-labelledby="tab-route" data-panel="route" hidden>
+                    <div class="route-stock" data-app="route-stock">
+                      <span class="route-stock__empty">Pick a stock in Scan or in the picker above.</span>
+                    </div>
+
+                    <div class="route-block">
+                      <div class="route-block__head">
+                        <span class="app-sub">Routes</span>
+                        <span class="app-sub app-sub--muted" data-app="route-count"></span>
+                      </div>
+                      <div class="routes" role="radiogroup" aria-label="Routes" data-app="routes"></div>
+                      <button class="app-more" type="button" data-app="routes-more" hidden>Show all routes</button>
+                    </div>
+
+                    <div class="route-block">
+                      <div class="route-block__head">
+                        <span class="app-sub">Cycle size</span>
+                        <span class="app-sub app-sub--muted">flash-borrowed, you send nothing</span>
+                      </div>
+                      <div class="size-row">
+                        <label class="size-field">
+                          <span class="size-field__cur" aria-hidden="true">$</span>
+                          <input class="size-field__input t-num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" data-app="size" aria-label="Cycle size in dollars">
+                        </label>
+                        <button class="os-button os-button--dark" type="button" data-app="best">Best Size</button>
+                      </div>
+                      <div class="size-chips" data-app="chips"></div>
+                    </div>
+
+                    <div class="quote" data-app="quote" aria-live="polite">
+                      <div class="quote__cell">
+                        <span class="quote__label">Cycle size</span>
+                        <span class="quote__big t-num" data-app="q-size">--</span>
+                        <span class="quote__sub t-num" data-app="q-size-sub"></span>
+                      </div>
+                      <div class="quote__cell">
+                        <span class="quote__label">Gross profit</span>
+                        <span class="quote__big t-num" data-app="q-profit">--</span>
+                        <span class="quote__sub t-num" data-app="q-profit-sub"></span>
+                      </div>
+                      <p class="quote__note" data-app="q-note">Pick a route to quote it.</p>
+                    </div>
+
+                    <div class="os-window app-chart">
+                      <div class="os-window__bar">
+                        <span class="os-window__title">Profit.Curve</span>
+                        <span class="os-window__meta" data-app="chart-meta">size grid</span>
+                      </div>
+                      <div class="os-window__frame">
+                        <div class="os-window__body os-window__body--white os-window__body--flush">
+                          <div class="chart" data-app="chart" role="img" aria-label="Profit by cycle size"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="route-block">
+                      <div class="route-block__head">
+                        <span class="app-sub">Breakdown</span>
+                        <span class="app-sub app-sub--muted" data-app="bd-kind">at this size</span>
+                      </div>
+                      <dl class="bd" data-app="breakdown">
+                        <div class="bd__row"><dt>You send</dt><dd class="t-num">Nothing</dd></div>
+                        <div class="bd__row"><dt>Cycle size</dt><dd class="t-num" data-bd="size">--</dd></div>
+                        <div class="bd__row"><dt>Gross profit</dt><dd class="t-num" data-bd="gross">--</dd></div>
+                        <div class="bd__row"><dt>Protocol fee, 10% of profit</dt><dd class="t-num" data-bd="fee">--</dd></div>
+                        <div class="bd__row"><dt>Gas estimate</dt><dd class="t-num" data-bd="gas">--</dd></div>
+                        <div class="bd__row bd__row--total"><dt>You receive</dt><dd class="t-num" data-bd="receive">--</dd></div>
+                        <div class="bd__row bd__row--muted"><dt>After gas</dt><dd class="t-num" data-bd="net">--</dd></div>
+                      </dl>
+                    </div>
+
+                    <div class="route-block">
+                      <div class="route-block__head">
+                        <span class="app-sub" id="guard-label">Minimum receive</span>
+                        <span class="app-sub app-sub--muted" data-app="guard-note">of the quote</span>
+                      </div>
+                      <div class="guard" role="radiogroup" aria-labelledby="guard-label" data-app="guard">
+                        <button class="guard__opt" type="button" role="radio" aria-checked="false" data-guard="25">25%</button>
+                        <button class="guard__opt" type="button" role="radio" aria-checked="true" data-guard="50">50%</button>
+                        <button class="guard__opt" type="button" role="radio" aria-checked="false" data-guard="75">75%</button>
+                      </div>
+                      <p class="app-fine" data-app="guard-text">The cycle reverts if you would receive less than this share of the quote. Nothing moves except gas.</p>
+                    </div>
+                  </div>
+
+                  <!-- RUN -->
+                  <div class="app-panel" role="tabpanel" id="panel-run" aria-labelledby="tab-run" data-panel="run" hidden>
+                    <dl class="bd run-sum" data-app="run-sum">
+                      <div class="bd__row"><dt>Stock</dt><dd data-run="stock">--</dd></div>
+                      <div class="bd__row"><dt>Route</dt><dd data-run="route">--</dd></div>
+                      <div class="bd__row"><dt>Cycle size</dt><dd class="t-num" data-run="size">--</dd></div>
+                      <div class="bd__row"><dt>You receive at the quote</dt><dd class="t-num" data-run="receive">--</dd></div>
+                      <div class="bd__row"><dt>Reverts below</dt><dd class="t-num" data-run="min">--</dd></div>
+                      <div class="bd__row"><dt>Deadline</dt><dd class="t-num">120 s after you sign</dd></div>
+                    </dl>
+
+                    <div class="os-window os-window--dark run-log">
+                      <div class="os-window__bar">
+                        <span class="os-window__title">Cycle.Log</span>
+                        <span class="os-window__meta" data-app="run-phase">idle</span>
+                      </div>
+                      <div class="os-window__frame">
+                        <div class="os-window__body os-window__body--mono run-log__body" data-app="run-log" aria-live="polite">
+                          <p class="run-line">Nothing sent yet. Pick a route, size it, then run the cycle.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="app-fine app-fine--risk">Profit is not guaranteed. Another bot can take the gap first, and a cycle that no longer pays reverts: you lose only the gas. Quotes are exact for the block they were read at, not for the block your transaction lands in.</p>
+                  </div>
+
+                  <!-- action bar (Route and Run) -->
+                  <div class="app-action" data-app="action" hidden>
+                    <button class="btn btn--lg btn--block app-run" type="button" data-app="run" disabled>Reading The Board</button>
+                    <p class="app-action__note" data-app="run-note">Reading the board. Quotes come from the live engine.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- right column -->
+          <div class="app-col app-col--side">
+            <div class="os-window app-side-win" data-app="pools-win">
+              <div class="os-window__bar">
+                <span class="os-window__title">Pools</span>
+                <span class="os-window__meta" data-app="pools-meta">--</span>
+              </div>
+              <div class="os-window__frame">
+                <div class="os-window__body os-window__body--white os-window__body--flush">
+                  <table class="pools">
+                    <caption class="sr-only">Every pool of the selected stock</caption>
+                    <thead>
+                      <tr><th scope="col">Pool</th><th scope="col" class="n">Mid</th><th scope="col" class="n">Dev bps</th><th scope="col" class="n">Depth</th></tr>
+                    </thead>
+                    <tbody data-app="pools-body">
+                      <tr><td colspan="4"><span class="live is-loading">reading</span></td></tr>
+                    </tbody>
+                  </table>
+                  <p class="pools-note" data-app="pools-note">Depth: the stock side over the quote side of each pool, in dollars. Dev: the pool price against the stock mid, in bps.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="os-window app-side-win" data-app="mine-win">
+              <div class="os-window__bar">
+                <span class="os-window__title">Your Cycles</span>
+                <span class="os-window__meta" data-app="mine-meta">wallet</span>
+              </div>
+              <div class="os-window__frame">
+                <div class="os-window__body os-window__body--paper app-list" data-app="mine">
+                  <p class="app-empty">Connect a wallet to see your cycles.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="os-window os-window--dark app-side-win" data-app="tape-win">
+              <div class="os-window__bar">
+                <span class="os-window__title">Tape</span>
+                <span class="os-window__meta" data-app="tape-meta">all callers</span>
+              </div>
+              <div class="os-window__frame">
+                <div class="os-window__body os-window__body--mono app-list app-list--dark" data-app="tape">
+                  <p class="app-empty">Reading the tape. Every cycle anyone runs lands here.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="os-window os-window--pink os-window--bare app-side-win" data-app="engine-win">
+              <div class="os-window__bar">
+                <span class="os-window__title">Engine</span>
+                <span class="os-window__meta" data-app="engine-meta">live</span>
+              </div>
+              <div class="os-window__frame">
+                <div class="os-window__body">
+                  <dl class="kv-px">
+                    <div><dt>Status</dt><dd data-eng="status">Live</dd></div>
+                    <div><dt>Fee</dt><dd data-eng="fee">10% of profit</dd></div>
+                    <div><dt>On a loss</dt><dd>0, it reverts</dd></div>
+                    <div><dt>Max hops</dt><dd data-eng="hops">4</dd></div>
+                    <div><dt>Fee cap</dt><dd data-eng="cap">20%</dd></div>
+                    <div><dt>Quotes</dt><dd data-eng="quotes">Exact eth_call</dd></div>
+                    <div><dt>Holds</dt><dd>Nothing between cycles</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ts-section app-foot">
+      <div class="ts-container app-foot__inner frame-corners">
+        <p class="app-foot__text">One transaction: the engine flash-swaps the cheap pool, sells in the rich pool, repays the first pool and splits the difference. 90% goes to you, 10% to the protocol. If the cycle does not end with a profit it reverts. <a class="t-link" href="/docs">Read The Docs</a></p>
+      </div>
+    </section>
+    <div class="ascii-sep"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  </main>
+  <footer data-shell="footer"></footer>
+
+  <!-- stock picker -->
+  <div class="app-pop app-pop--pick" data-app="pick-pop" role="dialog" aria-modal="false" aria-label="Pick a stock" hidden>
+    <div class="os-window os-window--float">
+      <div class="os-window__bar"><span class="os-window__title">Stocks</span><button class="app-x" type="button" data-close aria-label="Close">x</button></div>
+      <div class="os-window__frame">
+        <div class="os-window__body os-window__body--white pick">
+          <input class="pick__search" type="search" placeholder="Search symbol or name" autocomplete="off" spellcheck="false" data-app="pick-search" aria-label="Search stocks">
+          <div class="pick__list" role="listbox" aria-label="Stocks" data-app="pick-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- wallet list -->
+  <div class="app-modal" data-app="wallet-modal" hidden>
+    <div class="app-modal__back" data-close></div>
+    <div class="os-window os-window--float app-modal__win" role="dialog" aria-modal="true" aria-labelledby="wallet-title">
+      <div class="os-window__bar"><span class="os-window__title" id="wallet-title">Connect.Wallet</span><button class="app-x" type="button" data-close aria-label="Close">x</button></div>
+      <div class="os-window__frame">
+        <div class="os-window__body wallets">
+          <div class="wallets__list" data-app="wallet-list"></div>
+          <p class="wallets__msg" data-app="wallet-msg" aria-live="polite"></p>
+          <p class="wallets__fine">Your wallet signs one transaction per cycle and pays its gas in ETH on Robinhood Chain. Claudeus never asks for approvals or deposits.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- connected wallet menu -->
+  <div class="app-pop app-pop--wallet" data-app="wallet-pop" role="dialog" aria-label="Wallet" hidden>
+    <div class="os-window os-window--float">
+      <div class="os-window__bar"><span class="os-window__title">Wallet</span><button class="app-x" type="button" data-close aria-label="Close">x</button></div>
+      <div class="os-window__frame">
+        <div class="os-window__body wallet-menu">
+          <p class="wallet-menu__addr t-num" data-user-address data-app="wallet-addr">--</p>
+          <p class="wallet-menu__meta" data-app="wallet-meta">--</p>
+          <button class="os-button" type="button" data-app="wallet-switch" hidden>Switch To Robinhood Chain</button>
+          <button class="os-button os-button--dark" type="button" data-app="wallet-disconnect">Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

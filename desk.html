@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Our Desk</title>
+  <meta name="description" content="The three parts of the Claudeus engine: the Scanner reads every pool, the Router builds the cycle, the Settler flashes, repays and splits.">
+  <link rel="canonical" href="https://claudeus.app/desk">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Our Desk">
+  <meta property="og:description" content="The three parts of the Claudeus engine: the Scanner reads every pool, the Router builds the cycle, the Settler flashes, repays and splits.">
+  <meta property="og:url" content="https://claudeus.app/desk">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Our Desk">
+  <meta name="twitter:description" content="The three parts of the Claudeus engine: the Scanner reads every pool, the Router builds the cycle, the Settler flashes, repays and splits.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+</head>
+<body data-page="desk" class="dk">
+  <header data-shell="nav"></header>
+  <main id="main">
+
+    <!-- hero: clouds, headline, CTA -->
+    <section class="dk-hero" aria-labelledby="dk-hero-title">
+      <picture class="dk-hero__sky" aria-hidden="true">
+        <source srcset="/img/ts/hero-clouds-still.png" media="(prefers-reduced-motion: reduce)">
+        <img src="/img/ts/hero-clouds.gif" width="1440" height="540" alt="" decoding="async">
+      </picture>
+      <div class="dk-hero__inner">
+        <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+        <div class="dk-hero__content">
+          <h1 class="t-display dk-hero__title" id="dk-hero-title"><span>Close Gaps,</span> <span>Not Deals</span></h1>
+          <a class="cta-link cta-link--soft" href="/app">Launch App</a>
+        </div>
+        <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+    <div class="ascii-sep pg-marks" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+
+    <!-- magenta: the three parts of the engine -->
+    <section class="dk-crew" aria-labelledby="dk-crew-title">
+      <div class="dk-crew__head">
+        <div class="dk-title">
+          <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+          <h2 class="t-display" id="dk-crew-title">The Engine</h2>
+        </div>
+      </div>
+      <div class="dk-crew__body">
+        <div class="dk-crew__row">
+          <div class="dk-crew__slot dk-crew__slot--1">
+            <article class="dk-card dk-card--1" aria-labelledby="dk-scanner">
+              <div class="dk-card__bar"><span>Claudeus · Eyes</span></div>
+              <div class="dk-card__inner">
+                <div class="dk-card__art"><canvas data-dither="dots" data-palette="pink-ink" data-seed="1" role="img" aria-label="The planet mark, dithered in pink and ink dots"></canvas></div>
+                <div class="dk-card__info">
+                  <h3 class="dk-card__name" id="dk-scanner">Scanner</h3>
+                  <p class="dk-card__bio">The Scanner reads every pool of every stock in one Multicall3 call: price, tick and both balances. It prices each pool in dollars, with ETH from the WETH/USDG pool, sets aside pools too thin to trade and hands the Router a live spread for each stock.</p>
+                  <aside class="dk-spec" aria-label="Scanner spec" data-reveal="pop" data-reveal-delay="250">
+                    <p class="dk-spec__bar" aria-hidden="true">Spec</p>
+                    <div class="dk-spec__inner"><p class="dk-spec__body"><svg class="dk-spec__icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h7v1H1zM1 1h1v7H1zM1 7h7v1H1zM7 1h1v7H7zM8 8h2v2H8zM10 10h3v3h-3z" fill="currentColor"/></svg>Reads <span data-fact="pools">107</span> pools in one call</p></div>
+                  </aside>
+                  <div class="dk-card__links"><a class="dk-card__link" href="/docs#routes">Docs</a></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="dk-crew__slot dk-crew__slot--2">
+            <article class="dk-card dk-card--2" aria-labelledby="dk-router">
+              <div class="dk-card__bar"><span>Claudeus · Brain</span></div>
+              <div class="dk-card__inner">
+                <div class="dk-card__art"><canvas data-dither="bayer" data-palette="cream-teal" data-seed="2" role="img" aria-label="The planet mark, dithered in teal on cream"></canvas></div>
+                <div class="dk-card__info">
+                  <h3 class="dk-card__name" id="dk-router">Router</h3>
+                  <p class="dk-card__bio">The Router turns a spread into a cycle: buy in the cheap pool, sell in the rich one, end where it started. Routes start in USDG or WETH and run over two to four distinct pools; a stock quoted in both crosses through the WETH/USDG pool. Every size is checked against the engine's own exact quote.</p>
+                  <aside class="dk-spec" aria-label="Router spec" data-reveal="pop" data-reveal-delay="250">
+                    <p class="dk-spec__bar" aria-hidden="true">Spec</p>
+                    <div class="dk-spec__inner"><p class="dk-spec__body"><svg class="dk-spec__icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2h9v2H1zM8 0h2v2H8zM10 1h2v4h-2zM4 10h9v2H4zM4 8h2v2H4zM2 9h2v4H2z" fill="currentColor"/></svg>Up to <span data-fact="maxHops">4</span> hops, back to where it began</p></div>
+                  </aside>
+                  <div class="dk-card__links"><a class="dk-card__link" href="/docs#quotes">Docs</a></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="dk-crew__slot dk-crew__slot--3">
+            <article class="dk-card dk-card--3" aria-labelledby="dk-settler">
+              <div class="dk-card__bar"><span>Claudeus · Hands</span></div>
+              <div class="dk-card__inner">
+                <div class="dk-card__art"><canvas data-dither="waves" data-palette="ice-magenta" data-seed="3" role="img" aria-label="The planet mark, dithered in magenta waves on ice"></canvas></div>
+                <div class="dk-card__info">
+                  <h3 class="dk-card__name" id="dk-settler">Settler</h3>
+                  <p class="dk-card__bio">The Settler runs the cycle in one transaction. It swaps with the first pool, spends the output in the next, repays the first pool from the proceeds and splits what is left: <span data-fact="keepPct">90%</span> to you, <span data-fact="feePct">10%</span> to the protocol. No profit, no transaction: it reverts.</p>
+                  <aside class="dk-spec" aria-label="Settler spec" data-reveal="pop" data-reveal-delay="250">
+                    <p class="dk-spec__bar" aria-hidden="true">Spec</p>
+                    <div class="dk-spec__inner"><p class="dk-spec__body"><svg class="dk-spec__icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h2v2H1zM3 9h2v2H3zM5 11h2v2H5zM7 9h2v2H7zM9 7h2v2H9zM11 5h2v2h-2zM12 3h2v2h-2z" fill="currentColor"/></svg>Keeps <span data-fact="feePct">10%</span> of profit, nothing on a loss</p></div>
+                  </aside>
+                  <div class="dk-card__links"><a class="dk-card__link" href="/docs#cycle">Docs</a></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+      </div>
+      <div class="ascii-sep pg-marks pg-marks--magenta" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+    </section>
+
+    <!-- pink: how the desk works -->
+    <section class="dk-method" aria-labelledby="dk-method-title">
+      <div class="dk-method__head">
+        <div class="dk-title">
+          <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+          <h2 class="t-display" id="dk-method-title">Method</h2>
+          <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+          <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="dk-method__body">
+        <div class="dk-method__col">
+          <p>We are a small desk with one rule: the engine does the work, in public. No order flow, no private relay, no spread kept in a back office. Every cycle is a transaction anyone can read.</p>
+          <p>We start where the gap starts. Robinhood Chain lists stocks as tokens, and Uniswap v3 lists each of them again and again: in USDG and in WETH, at four fee tiers. We read all of it every few seconds and show you what we see, including the gaps that do not pay.</p>
+          <p class="dk-method__strong">We care about exact more than fast. A quote in the app is the engine's own answer against live pool state, not an estimate. When it is not positive, the button says so and stays off.</p>
+          <p class="dk-method__strong">We want every gap closed by whoever gets there first. That includes you, your bot, and other bots. Profit is never promised: when somebody closes the gap before you, your cycle reverts and costs only gas.</p>
+        </div>
+        <div class="dk-method__foot pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+    <div class="ascii-sep pg-marks pg-marks--pink" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+
+    <!-- white: the engine's rules -->
+    <section class="dk-rules" aria-labelledby="dk-rules-title">
+      <div class="dk-rules__top"><div class="ascii-sep pg-marks" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div></div>
+      <div class="dk-rules__head"><div class="dk-title"><h2 class="t-display" id="dk-rules-title">Rules</h2></div></div>
+      <div class="dk-rules__grid">
+        <div class="dk-rules__row dk-rules__row--a">
+          <div class="dk-rule">
+            <div class="dk-rule__copy">
+              <h3 class="dk-rule__eyebrow">Profit Or Revert</h3>
+              <p class="dk-rule__text">A cycle that does not end with more than it started reverts. The worst case is the gas.</p>
+            </div>
+            <img class="dk-rule__img" src="/img/ts/dither-bold-dots-dandelion-plum.png" width="500" height="666" alt="" loading="lazy">
+          </div>
+          <div class="dk-rule">
+            <div class="dk-rule__copy">
+              <h3 class="dk-rule__eyebrow">No Capital,<br>Only Gas</h3>
+              <p class="dk-rule__text">The first pool lends the first leg for the length of the transaction. You send nothing but the transaction itself.</p>
+            </div>
+            <img class="dk-rule__img" src="/img/ts/dither-scanlines-apricot-coral.png" width="500" height="666" alt="" loading="lazy">
+          </div>
+          <div class="dk-rule">
+            <div class="dk-rule__copy">
+              <h3 class="dk-rule__eyebrow">Canonical Pools<br>Only</h3>
+              <p class="dk-rule__text">Every pool on a route must be the pool the Uniswap v3 factory lists for its pair and fee.</p>
+            </div>
+            <img class="dk-rule__img" src="/img/ts/dither-dot-matrix-teal-cream.png" width="500" height="666" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="dk-rules__row dk-rules__row--b">
+          <div class="dk-rule">
+            <div class="dk-rule__copy">
+              <h3 class="dk-rule__eyebrow">Real Stock Tokens<br>Only</h3>
+              <p class="dk-rule__text">Every token on the path is USDG, WETH or a Robinhood stock token, recognised by its contract code, never by its ticker.</p>
+            </div>
+            <img class="dk-rule__img" src="/img/ts/dither-bold-waves-magenta-ice.png" width="500" height="666" alt="" loading="lazy">
+          </div>
+          <div class="dk-rule">
+            <div class="dk-rule__copy">
+              <h3 class="dk-rule__eyebrow">Holds Nothing</h3>
+              <p class="dk-rule__text">The engine ends every transaction empty and never grants an allowance. There is no vault to drain.</p>
+            </div>
+            <img class="dk-rule__img" src="/img/ts/dither-weave-mint-twilight.png" width="500" height="375" alt="" loading="lazy">
+          </div>
+          <div class="dk-rule">
+            <div class="dk-rule__copy">
+              <h3 class="dk-rule__eyebrow">A Share Of Profit,<br>Never Of Size</h3>
+              <p class="dk-rule__text">The protocol takes <span data-fact="feePct">10%</span> of the profit of a cycle and nothing else. The contract caps it at <span data-fact="maxFeePct">20%</span>.</p>
+            </div>
+            <img class="dk-rule__img" src="/img/ts/dither-bayer-vermilion-blue.png" width="1278" height="1020" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="ascii-sep pg-marks" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+    </section>
+
+    <!-- a full-bleed band: the planet, dithered large -->
+    <section class="dk-photo" aria-label="The planet mark, dithered">
+      <canvas data-dither="bayer" data-palette="grey-ink" data-seed="7" data-scale="0.52" data-pixel="3" role="img" aria-label="The Claudeus planet, dithered in ink on grey"></canvas>
+    </section>
+
+    <!-- the universe, sliding by -->
+    <section class="dk-strip" data-universe-strip aria-label="Stocks the Scanner reads">
+      <ul class="dk-strip__track">
+        <li class="dk-tile"><div class="dk-tile__top"><span class="dk-tile__sym">NVDA</span><span class="dk-tile__pools">5 pools</span></div><img class="dk-tile__logo" src="/img/stocks/NVDA.png" width="96" height="96" alt=""><span class="dk-tile__name">NVIDIA</span></li>
+        <li class="dk-tile"><div class="dk-tile__top"><span class="dk-tile__sym">GLD</span><span class="dk-tile__pools">6 pools</span></div><img class="dk-tile__logo" src="/img/stocks/GLD.png" width="96" height="96" alt=""><span class="dk-tile__name">SPDR Gold Trust</span></li>
+        <li class="dk-tile"><div class="dk-tile__top"><span class="dk-tile__sym">SPY</span><span class="dk-tile__pools">4 pools</span></div><img class="dk-tile__logo" src="/img/stocks/SPY.png" width="96" height="96" alt=""><span class="dk-tile__name">SPDR S&amp;P 500 ETF</span></li>
+      </ul>
+    </section>
+    <div class="ascii-sep pg-marks pg-marks--paper" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+
+    <!-- white: call to action -->
+    <section class="dk-join" aria-labelledby="dk-join-title">
+      <div class="dk-join__inner">
+        <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+        <div class="dk-join__content">
+          <h2 class="t-display" id="dk-join-title">Run A Cycle</h2>
+          <p>No account, no deposit, no allow list. Open the app, pick a stock, read the exact quote and run the cycle from any wallet on Robinhood Chain.</p>
+          <a class="cta-link cta-link--soft dk-join__cta" href="/app">Launch App</a>
+        </div>
+        <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- the four fee tiers of the universe -->
+    <section class="dk-tiers" aria-labelledby="dk-tiers-title">
+      <h2 class="sr-only" id="dk-tiers-title">Pools per fee tier</h2>
+      <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+      <ul class="dk-tiers__row">
+        <li class="dk-tier">
+          <img src="/img/ts/dither-bold-waves-magenta-ice.png" width="500" height="666" alt="" loading="lazy">
+          <p class="dk-tier__cap"><span class="dk-tier__fee">0.01%</span><span class="dk-tier__n"><span data-fact="tier100">1</span> pool</span></p>
+        </li>
+        <li class="dk-tier">
+          <img src="/img/ts/dither-dot-matrix-teal-cream.png" width="500" height="666" alt="" loading="lazy">
+          <p class="dk-tier__cap"><span class="dk-tier__fee">0.05%</span><span class="dk-tier__n"><span data-fact="tier500">19</span> pools</span></p>
+        </li>
+        <li class="dk-tier">
+          <img src="/img/ts/dither-scanlines-apricot-coral.png" width="500" height="666" alt="" loading="lazy">
+          <p class="dk-tier__cap"><span class="dk-tier__fee">0.30%</span><span class="dk-tier__n"><span data-fact="tier3000">68</span> pools</span></p>
+        </li>
+        <li class="dk-tier">
+          <img src="/img/ts/dither-bold-dots-dandelion-plum.png" width="500" height="666" alt="" loading="lazy">
+          <p class="dk-tier__cap"><span class="dk-tier__fee">1.00%</span><span class="dk-tier__n"><span data-fact="tier10000">48</span> pools</span></p>
+        </li>
+      </ul>
+      <div class="pg-hash frame-corners frame-corners--top dk-join__hash" aria-hidden="true"></div>
+    </section>
+
+    <!-- teal: the dither grid -->
+    <section class="dk-grid" aria-label="Dither samples">
+      <div class="dk-grid__cell"><img src="/img/ts/dither-weave-mint-twilight.png" width="500" height="375" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-dots-green-beige.png" width="1920" height="1536" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><canvas data-dither="lines" data-palette="pink-vermilion" data-seed="4" data-scale="0.9" role="img" aria-label="The planet mark, dithered in vermilion lines"></canvas></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-bayer-vermilion-blue.png" width="1278" height="1020" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-horizontal-vermilion-pink.png" width="1920" height="1536" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-bold-dots-dandelion-plum.png" width="500" height="666" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-bayer-green-vermilion.png" width="1278" height="1020" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><canvas data-dither="diagonal" data-palette="blue-navy" data-seed="5" data-scale="0.9" role="img" aria-label="The planet mark, dithered in navy diagonals"></canvas></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-dot-matrix-teal-cream.png" width="500" height="666" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-diagonal-pink-beige.png" width="1920" height="1536" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-scanlines-apricot-coral.png" width="500" height="666" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-waves-navy-blue.png" width="1920" height="1536" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-bold-waves-magenta-ice.png" width="500" height="666" alt="" loading="lazy"></div>
+      <div class="dk-grid__cell"><canvas data-dither="bayer" data-palette="grey-ink" data-seed="6" data-scale="0.9" role="img" aria-label="The planet mark, dithered in ink on grey"></canvas></div>
+      <div class="dk-grid__cell"><img src="/img/ts/dither-diagonal-green-beige.png" width="1920" height="1536" alt="" loading="lazy"></div>
+    </section>
+  </main>
+  <div class="ascii-sep ascii-sep--light pg-marks pg-marks--ink" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

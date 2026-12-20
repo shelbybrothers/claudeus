@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Why Stocks Drift</title>
+  <meta name="description" content="Why the same stock trades at two prices on Robinhood Chain: separate pools, fee tiers, USDG and WETH quotes, ETH moves and one-sided launch positions.">
+  <link rel="canonical" href="https://claudeus.app/notes/why-stocks-drift">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Why Stocks Drift">
+  <meta property="og:description" content="Why the same stock trades at two prices on Robinhood Chain: separate pools, fee tiers, USDG and WETH quotes, ETH moves and one-sided launch positions.">
+  <meta property="og:url" content="https://claudeus.app/notes/why-stocks-drift">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Why Stocks Drift">
+  <meta name="twitter:description" content="Why the same stock trades at two prices on Robinhood Chain: separate pools, fee tiers, USDG and WETH quotes, ETH moves and one-sided launch positions.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+</head>
+<body data-page="note" data-ground="teal-grey">
+  <header data-shell="nav"></header>
+  <nav class="nt-back" aria-label="Back">
+    <a href="/"><span class="nt-back__mark" aria-hidden="true">∵</span>Back</a>
+    <span aria-hidden="true"><span class="nt-back__mark">⩆</span></span>
+  </nav>
+  <main id="main" class="nt">
+    <figure class="nt-cover nt-cover--art nt-cover--pozzuoli">
+      <img src="/img/art/pozzuoli-1400.webp" width="1400" height="991" alt="View of the Gulf of Pozzuoli from Solfatara by Philipp Hackert: a calm blue bay seen past pines and an agave" fetchpriority="high">
+      <figcaption class="art-credit"><em>View of the Gulf of Pozzuoli from Solfatara</em>, Philipp Hackert, 1803. The Cleveland Museum of Art, Open Access</figcaption>
+    </figure>
+
+    <header class="nt-head">
+      <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+      <div class="nt-head__meta">
+        <span class="nt-tag">Market Structure</span>
+        <time class="nt-date" datetime="2026-09-19">Sep 19, 2026</time>
+      </div>
+      <h1 class="t-display nt-title">Why Stocks Drift</h1>
+      <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+    </header>
+
+    <article class="nt-body">
+      <p class="nt-byline"><em>The Claudeus desk</em></p>
+      <p><strong>TL;DR: one stock token, several pools, several prices. Nothing on chain ties the pools together except the trades that move between them.</strong></p>
+      <p>Open the app and you will see it: the same stock at two prices, sometimes five. The token is the same in every pool, and so is the share behind it. The gap comes from the plumbing. Here is where it comes from, with numbers from a scan of every pool on Sep 18, 2026.</p>
+
+      <h2>Separate Pools</h2>
+      <p>Uniswap v3 does not keep one market per stock. It keeps one pool per pair and fee tier. NVDA against USDG at 0.05% is one contract; NVDA against WETH at 0.30% is another. Each holds its own reserves, prices along its own curve, and moves only when somebody trades with it. On Sep 18, 2026, NVDA had five live pools:</p>
+      <div class="nt-table">
+        <table>
+          <caption>Snapshot of data/pools.json, Sep 18, 2026. WETH pools in dollars at $2,612.25 per ETH, read from the WETH/USDG 0.01% pool.</caption>
+          <thead>
+            <tr><th scope="col">Pool</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock side</th><th scope="col" class="num">Quote side</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>WETH 0.05%</td><td class="num">$222.485</td><td class="num">$943,518</td><td class="num">$389,124</td></tr>
+            <tr><td>USDG 0.05%</td><td class="num">$222.448</td><td class="num">$2,370,756</td><td class="num">$3,707,293</td></tr>
+            <tr><td>USDG 0.30%</td><td class="num">$221.943</td><td class="num">$16,778</td><td class="num">$30,107</td></tr>
+            <tr><td>WETH 0.30%</td><td class="num">$221.912</td><td class="num">$286,458</td><td class="num">$84,241</td></tr>
+            <tr><td>WETH 1.00%</td><td class="num">$220.253</td><td class="num">$5,974</td><td class="num">$2,133</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="nt-fig">
+        <svg viewBox="0 0 480 256" role="img" aria-labelledby="nt2-fig-title">
+          <title id="nt2-fig-title">NVDA prices in its five pools on Sep 18, 2026, from $220.25 to $222.49, a spread of 101 basis points</title>
+          <rect class="f-band" x="186.1" y="6" width="230.7" height="194"/>
+          <path class="f-dash" d="M160 24H470M160 64H470M160 104H470M160 144H470M160 184H470"/>
+          <path class="f-rule" d="M160 204H470M160 204V210M263.3 204V210M366.7 204V210M470 204V210"/>
+          <circle class="f-gap" cx="416.8" cy="24" r="7.7"/>
+          <circle class="f-gap" cx="413" cy="64" r="9.1"/>
+          <circle class="f-gap" cx="360.8" cy="104" r="5.2"/>
+          <circle class="f-gap" cx="357.6" cy="144" r="6.5"/>
+          <circle class="f-gap" cx="186.1" cy="184" r="3.6"/>
+          <text x="0" y="28">WETH 0.05%</text>
+          <text x="0" y="68">USDG 0.05%</text>
+          <text x="0" y="108">USDG 0.30%</text>
+          <text x="0" y="148">WETH 0.30%</text>
+          <text x="0" y="188">WETH 1.00%</text>
+          <text x="160" y="226" text-anchor="middle" class="f-sm">$220</text>
+          <text x="263.3" y="226" text-anchor="middle" class="f-sm">$221</text>
+          <text x="366.7" y="226" text-anchor="middle" class="f-sm">$222</text>
+          <text x="470" y="226" text-anchor="end" class="f-sm">$223</text>
+          <text x="301.5" y="250" text-anchor="middle">spread 101 bps</text>
+        </svg>
+        <figcaption>NVDA, Sep 18, 2026. Dot size follows the smaller side of each pool.</figcaption>
+      </figure>
+      <p>Five prices for one share, 101 basis points from the cheapest pool to the richest. The two deep pools agreed within two basis points. The thin ones wandered, and nobody had a reason to walk them back.</p>
+
+      <h2>Fee Tiers</h2>
+      <p>Every swap pays its pool a fee: 0.01, 0.05, 0.30 or 1.00% of what goes in. The fee is also a wall. A trader will only pull a pool back toward its neighbours when the gain beats the fees on the way, so a 1.00% pool can sit almost a full percent away from the rest and nobody profits from touching it.</p>
+      <p>The snapshot had 1 pool at 0.01%, 19 at 0.05%, 68 at 0.30% and 48 at 1.00%. Most stock pools sit in the wide tiers, so wide gaps can be perfectly stable. What that means for a trade is the subject of <a href="/notes/fee-bands">Inside The Fee Band</a>.</p>
+
+      <h2>USDG Versus WETH</h2>
+      <p>90 of the 136 pools quote the stock in USDG, a dollar. The other 46 quote it in WETH. A WETH pool prices the stock in ether, so its price in dollars is its price in ETH times the price of ETH.</p>
+      <p>When ETH moves 1% against the dollar, the dollar price of every stock/WETH pool moves 1% with it, while the USDG pools stand still. Nothing happened to the stock. For a moment, every stock with pools in both quotes has a gap anyway, and it stays until trades close it.</p>
+      <p>Closing that kind of gap takes three pools, not two: buy the stock with USDG, sell it for WETH, and turn the WETH back into USDG in the WETH/USDG pool. That is why Claudeus routes up to <span data-fact="maxHops">4</span> hops, and why a cross-quote gap has to beat three fees.</p>
+
+      <h2>One-Sided Launch Positions</h2>
+      <p>A new pool often starts life as a single position that holds only the stock, placed in a price range above the market so it can only sell. Until somebody buys from it, its price is simply where it was placed, whatever happens elsewhere.</p>
+      <p>Positions like these also fool simple scanners. A pool's liquidity figure can look healthy while one side of it is nearly empty, so a trade in the wrong direction finds almost nothing to trade against. That is why the Claudeus scanner decides a pool is live by its balances: both sides must hold at least <span data-fact="minSideUsd">$200</span>. Lopsided balances are easy to spot in the snapshot: Ford's USDG 0.30% pool held $126,966 of stock against $28,359 of USDG, and Netflix's held $168,808 against $23,898.</p>
+
+      <h3>Big trades in small pools</h3>
+      <p>The last cause is the plainest. Somebody trades size in one pool. A large buy in a thin pool moves its price a long way, and the pool next door never hears of it. The deeper the pool, the smaller the move, which is why the deep pools of a stock tend to agree and the thin ones drift.</p>
+
+      <h2>What Closes It</h2>
+      <p>Every one of these gaps closes the same way: buy where the stock is cheap, sell where it is rich, until the prices meet at the edge of their fees. That is what a cycle does, in one transaction and with no capital. How close the prices get, and why most gaps you see are not worth closing, is the next note.</p>
+      <h5>Nuance</h5>
+      <ul>
+        <li>Prices here are mid prices from the snapshot, before fees and before the price impact of a trade.</li>
+        <li>The app reads the same pools live, every few seconds. The snapshot is one moment, and the market has moved since.</li>
+        <li>Across the 49 stocks, the spread between a stock's own pools ran from 1 to 101 basis points, with a median of 49.</li>
+      </ul>
+      <div class="nt-more">
+        <a class="btn" href="/notes/fee-bands">Next: Inside The Fee Band</a>
+        <a class="btn btn--light" href="/app">Launch App</a>
+      </div>
+    </article>
+
+    <div class="ascii-sep pg-marks" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

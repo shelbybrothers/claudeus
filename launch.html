@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Launch By Reply</title>
+  <meta name="description" content="Launch a coin on Pons by replying to us on X. Link your X account to your wallet and burn 10,000 $CLAUDEUS for each launch. The reply comes back with a video.">
+  <link rel="canonical" href="https://claudeus.app/launch">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Launch By Reply">
+  <meta property="og:description" content="Launch a coin on Pons by replying to us on X. Link your X account to your wallet and burn 10,000 $CLAUDEUS for each launch. The reply comes back with a video.">
+  <meta property="og:url" content="https://claudeus.app/launch">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Launch By Reply">
+  <meta name="twitter:description" content="Launch a coin on Pons by replying to us on X. Link your X account to your wallet and burn 10,000 $CLAUDEUS for each launch. The reply comes back with a video.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/launch.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/launch.js"></script>
+</head>
+<body data-page="launch" data-ground="pink">
+  <header data-shell="nav"></header>
+  <main id="main" class="lb">
+
+    <section class="lb-head">
+      <p class="lb-kicker"><span class="os-label">Launch By Reply</span><span class="lb-mode" id="mode">Not open yet</span></p>
+      <h1 class="t-h2 lb-title">Reply To Launch A Coin. Burn 10,000 $CLAUDEUS For Each One.</h1>
+      <p class="lb-lead">Link your X account to your wallet, burn 10,000 $CLAUDEUS for a launch credit, then reply to <span id="lead-handle">@claudeusApp</span>. The coin launches on Pons, the answer comes back with a short video, and the coin's creator fee goes to your wallet.</p>
+    </section>
+
+    <div class="meander lb-key" aria-hidden="true"></div>
+
+    <div class="os-window os-window--float lb-closed" id="closed" hidden>
+      <div class="os-window__bar"><span class="os-window__title">Not Open Yet</span></div>
+      <div class="os-window__frame"><div class="os-window__body os-window__body--white lb-body"><p id="closed-why">Launching by reply opens when $CLAUDEUS has a contract address and the launcher is switched on. You can link your X account already.</p></div></div>
+    </div>
+
+    <!-- your progress toward a launch, lit from this page's own reads (js/launch.js paintPipe) -->
+    <section class="os-window os-window--dark lb-pipe" aria-labelledby="pipe-title">
+      <div class="os-window__bar"><span class="os-window__title" id="pipe-title">Launch.Pipeline</span><span class="os-window__meta" id="pipe-meta">0 of 5 ready</span></div>
+      <div class="os-window__frame"><div class="os-window__body lb-pipe__body">
+        <ol class="pipe">
+          <li class="pipe__step" data-pipe="wallet"><span class="pipe__dot" aria-hidden="true"></span><span class="pipe__name">Wallet</span><span class="pipe__state">not connected</span></li>
+          <li class="pipe__step" data-pipe="signin"><span class="pipe__dot" aria-hidden="true"></span><span class="pipe__name">Sign in</span><span class="pipe__state">not signed in</span></li>
+          <li class="pipe__step" data-pipe="link"><span class="pipe__dot" aria-hidden="true"></span><span class="pipe__name">X linked</span><span class="pipe__state">not linked</span></li>
+          <li class="pipe__step" data-pipe="credit"><span class="pipe__dot" aria-hidden="true"></span><span class="pipe__name">Credit</span><span class="pipe__state">none yet</span></li>
+          <li class="pipe__step" data-pipe="launcher"><span class="pipe__dot" aria-hidden="true"></span><span class="pipe__name">Launcher</span><span class="pipe__state">not open yet</span></li>
+        </ol>
+        <div class="pipe-bar" aria-hidden="true"><span class="pipe-bar__fill" id="pipe-fill"></span></div>
+        <div class="pipe-meters">
+          <p class="pipe-meter"><span class="pipe-meter__k">Your credits</span><span class="pipe-meter__v" id="m-credits">--</span></p>
+          <p class="pipe-meter"><span class="pipe-meter__k">You burned</span><span class="pipe-meter__v" id="m-burned">--</span></p>
+          <p class="pipe-meter"><span class="pipe-meter__k">Launches listed</span><span class="pipe-meter__v" id="m-launches">--</span></p>
+        </div>
+      </div></div>
+    </section>
+
+    <div class="lb-grid">
+      <div class="lb-col">
+        <section class="os-window os-window--float" id="link" aria-labelledby="link-title">
+          <div class="os-window__bar"><span class="os-window__title" id="link-title">1. Link Your X Account</span><span class="os-window__meta" id="link-state">not linked</span></div>
+          <div class="os-window__frame"><div class="os-window__body os-window__body--white lb-body">
+            <p>Sign in with your wallet. It is a free signature: no transaction, no funds move.</p>
+            <p><button class="btn" id="signin" type="button">Connect Wallet</button></p>
+            <label class="lb-field" for="handle"><span>Your X username</span>
+              <span class="lb-input"><span aria-hidden="true">@</span><input id="handle" name="handle" autocomplete="off" spellcheck="false" maxlength="15" placeholder="username"></span>
+            </label>
+            <p><button class="btn btn--light lb-outline" id="getcode" type="button" disabled>Make A Link Code</button></p>
+            <div class="lb-codebox" id="code-box" hidden>
+              <p>Post this from that account within 30 minutes:</p>
+              <p class="lb-code" id="code-text"></p>
+              <p class="lb-row"><a class="btn" id="code-post" href="/" data-xlink target="_blank" rel="noopener noreferrer">Post It On X</a><button class="lb-link" id="code-check" type="button">I posted it: check</button></p>
+            </div>
+            <p class="lb-say" id="link-say" role="status" aria-live="polite"></p>
+          </div></div>
+        </section>
+
+        <section class="os-window os-window--float" id="burn" aria-labelledby="burn-title">
+          <div class="os-window__bar"><span class="os-window__title" id="burn-title">2. Burn For A Launch Credit</span><span class="os-window__meta" id="credit-state">no credits</span></div>
+          <div class="os-window__frame"><div class="os-window__body os-window__body--white lb-body">
+            <dl class="lb-kv">
+              <div><dt>Each launch burns</dt><dd><span id="b-per">10,000</span> $CLAUDEUS</dd></div>
+              <div><dt>Your wallet holds</dt><dd id="b-bal">not read yet</dd></div>
+              <div><dt>You have burned</dt><dd id="b-burned">not read yet</dd></div>
+              <div><dt>Launch credits left</dt><dd id="b-left">not read yet</dd></div>
+            </dl>
+            <p><button class="btn" id="burn-act" type="button" disabled>Burn 10,000 $CLAUDEUS</button></p>
+            <p class="lb-say" id="burn-say" role="status" aria-live="polite"></p>
+            <p class="lb-fine">A burn cannot be undone. A credit does not expire, and a launch that does not happen gives its credit back.</p>
+          </div></div>
+        </section>
+      </div>
+
+      <div class="lb-col">
+        <section class="os-window os-window--float" id="reply" aria-labelledby="reply-title">
+          <div class="os-window__bar"><span class="os-window__title" id="reply-title">3. Reply To Launch</span><span class="os-window__meta" id="reply-handle">@claudeusApp</span></div>
+          <div class="os-window__frame"><div class="os-window__body os-window__body--white lb-body">
+            <ol class="lb-steps">
+              <li>Reply to, or mention, <strong id="r-handle">@claudeusApp</strong> from your linked account: <strong>launch Ant Tropic (TROPIC)</strong>. Attach a picture and it becomes the coin's logo.</li>
+              <li>The account launches the coin on Pons and answers with a short video and the coin's page. It uses one launch credit.</li>
+              <li>The coin's 2% creator fee on trades goes to your linked wallet. The launcher pays the Pons launch fee and the gas.</li>
+              <li>A ticker launches here once. Three launches a day for one account. Tickers of real stocks and of the chain's money are refused.</li>
+            </ol>
+            <p><a class="btn" id="reply-post" href="https://x.com/intent/post?text=%40claudeusApp%20launch%20Ant%20Tropic%20(TROPIC)" target="_blank" rel="noopener noreferrer">Write The Reply On X</a></p>
+          </div></div>
+        </section>
+
+        <section class="os-window os-window--float" aria-labelledby="list-title">
+          <div class="os-window__bar"><span class="os-window__title" id="list-title">Launched So Far</span><span class="os-window__meta" id="l-count">0</span></div>
+          <div class="os-window__frame"><div class="os-window__body os-window__body--white lb-body">
+            <ul class="lb-list" id="launch-list"><li>Nothing has been launched by reply yet.</li></ul>
+          </div></div>
+        </section>
+      </div>
+    </div>
+
+    <p class="lb-risk">A coin launched here is a new token on Pons with nothing promised about it: most new coins lose their value. Burned tokens are gone for good. Nothing on this page is investment advice. Claudeus is not affiliated with X, Pons or Robinhood.</p>
+
+    <div class="ascii-sep" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

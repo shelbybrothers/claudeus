@@ -1,0 +1,9 @@
+{
+  "chainId": 4663,
+  "engine": "0xF7D2E3d8302c3f77F938e19cC11636ffd64d4ef4",
+  "deployedAt": "2026-12-18T16:02:38Z",
+  "runner": "0x1c5c4ecdD24D37100459c56ec164909509E9a6C1",
+  "desk": "0x12fE4e3a6950eF63E4E4c51Cf58bC1b577F9c4a0",
+  "deskOwner": "0xe7Cf57cAeE65C644218ddeE6c225d8E5D851A64c",
+  "bountyBps": 2000
+}

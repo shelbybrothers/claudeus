@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Privacy Policy</title>
+  <meta name="description" content="Claudeus has no accounts, no cookies and no analytics. What a browser sends, what the read proxy forwards, and the one localStorage key the app keeps.">
+  <link rel="canonical" href="https://claudeus.app/legal/privacy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Privacy Policy">
+  <meta property="og:description" content="Claudeus has no accounts, no cookies and no analytics. What a browser sends, what the read proxy forwards, and the one localStorage key the app keeps.">
+  <meta property="og:url" content="https://claudeus.app/legal/privacy">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Privacy Policy">
+  <meta name="twitter:description" content="Claudeus has no accounts, no cookies and no analytics. What a browser sends, what the read proxy forwards, and the one localStorage key the app keeps.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+</head>
+<body data-page="legal" data-ground="pink">
+  <header data-shell="nav"></header>
+  <main id="main" class="lg">
+    <div class="lg__col">
+      <header class="lg__head">
+        <p class="lg__org">Claudeus</p>
+        <h1 class="lg__title">Privacy Policy</h1>
+        <p class="lg__date">Last updated <time datetime="2026-09-19">Sep 19, 2026</time></p>
+      </header>
+
+      <div class="lg__body">
+        <p>This policy explains what happens to information when you use <a href="/">claudeus.app</a>, the app and the docs (the <strong>"Site"</strong>). The short version: there are no accounts, no cookies, no analytics and no trackers. We never ask for your name, email or any other personal detail.</p>
+
+        <h2>1. What We Do Not Collect</h2>
+        <ul>
+          <li>No sign-up, no account, no email address, no password.</li>
+          <li>No cookies set by the Site.</li>
+          <li>No analytics, advertising or tracking scripts. The Site loads its scripts, fonts and images only from claudeus.app itself; the browser is told to refuse anything else.</li>
+          <li>No private keys or seed phrases, ever. The Site never asks for them. Anyone who does is not us.</li>
+        </ul>
+
+        <h2>2. What A Browser Sends</h2>
+        <p>Like any website, loading a page sends a request to our hosting provider, Vercel: your IP address, your browser's user agent, the page you asked for and the time. The host may keep these in standard server logs for a limited time to run and protect the service. We do not combine them with anything else or use them to identify you.</p>
+
+        <h2>3. Chain Reads Through Our Proxy</h2>
+        <p>Robinhood Chain's public node does not accept requests from web pages directly, so the Site reads the chain through a small read-only proxy at <code>/api/rpc</code>. It forwards read requests, such as pool prices, quotes and gas estimates, to the node and returns the answers. It refuses to send transactions.</p>
+        <p>Some reads include your public wallet address: listing your own past cycles, and estimating the gas of a cycle before your wallet asks you to sign. Wallet addresses and everything done with them are public on the blockchain anyway. The node receives these requests from our proxy, not from your browser.</p>
+
+        <h2>4. Your Wallet</h2>
+        <p>Connecting a wallet lets the page read your public address from your wallet, in your browser. The address is shown only to you on screen. Transactions you choose to sign are signed and broadcast by your wallet, through the wallet's own connection to the chain, not through us. Once on chain, a transaction and its addresses are public and permanent; nobody, including us, can remove them.</p>
+
+        <h2>5. Local Storage</h2>
+        <p>The app keeps one value in your browser's localStorage, on your device only:</p>
+        <ul>
+          <li><code>claudeus.wallet</code>: the identifier of the wallet you last connected (for example its reverse domain name), so the app can offer the same wallet next time. It holds no address and no key. Disconnect in the app, or clear this site's data in your browser, to remove it.</li>
+        </ul>
+        <p>Nothing in local storage is sent to us.</p>
+
+        <h2>6. Links To Other Sites</h2>
+        <p>The Site links to the Robinhood Chain block explorer and to X. Those sites have their own privacy policies, and what you do there is between you and them.</p>
+
+        <h2>7. Children</h2>
+        <p>The Site is not meant for children and we do not knowingly receive information from them.</p>
+
+        <h2>8. Changes</h2>
+        <p>If the Site ever starts to handle information differently, we will update this page and the date at the top before it does.</p>
+
+        <h2>9. Contact</h2>
+        <p>Questions about privacy: send a direct message to <a href="/" data-xlink target="_blank" rel="noopener noreferrer">us on X</a>. See also the <a href="/legal/terms">Terms Of Use</a>.</p>
+      </div>
+    </div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

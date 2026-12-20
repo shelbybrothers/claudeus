@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Security</title>
+  <meta name="description" content="The Claudeus engine reviewed in the open: scope, invariants, test results, known risks, the owner's powers and how to report an issue.">
+  <link rel="canonical" href="https://claudeus.app/security">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Security">
+  <meta property="og:description" content="The Claudeus engine reviewed in the open: scope, invariants, test results, known risks, the owner's powers and how to report an issue.">
+  <meta property="og:url" content="https://claudeus.app/security">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Security">
+  <meta name="twitter:description" content="The Claudeus engine reviewed in the open: scope, invariants, test results, known risks, the owner's powers and how to report an issue.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/docs.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/docs.js"></script>
+</head>
+<body data-page="security" data-ground="pink">
+  <header data-shell="nav"></header>
+  <main id="main">
+
+    <div class="doc-top">
+      <header class="doc-head frame-corners">
+        <div class="doc-head__meta">
+          <span class="os-label">CLDS.SECURITY</span>
+          <span class="doc-head__date">Sep 19, 2026</span>
+        </div>
+        <h1 class="doc-title t-display">Security, Plainly</h1>
+        <p class="doc-sub t-lead">The engine has not had a third-party audit yet. This is its own review, in the open: what it must never do, the tests that check it, the risks that remain, and what the owner can and cannot change.</p>
+        <div class="doc-actions">
+          <a class="btn btn--lg" href="/docs">Read The Docs</a>
+          <a class="btn btn--lg btn--light" href="#report">Report An Issue</a>
+        </div>
+      </header>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="sec-body prose">
+
+        <!-- 01 -->
+        <section class="doc-sec" id="summary" aria-labelledby="summary-h">
+          <div class="doc-sec__head"><span class="os-label">01</span><h2 class="doc-h2" id="summary-h">Summary</h2></div>
+          <!-- counts from `forge test --summary --detailed` in contracts/ (forge 1.7.1), Sep 19, 2026 07:40 WIB: 58 passed, 0 failed.
+               fork runs: contracts/gas.json (contracts/script/fork-e2e.sh). Re-run both before changing these numbers. -->
+          <div class="sec-field dot-grid dot-grid--framed">
+            <div class="sec-tiles">
+              <div class="sec-tile os-window os-window--white os-window--float" data-reveal="pop">
+                <div class="os-window__bar"><span class="os-window__title">Unit tests</span></div>
+                <div class="os-window__frame"><div class="os-window__body"><span class="sec-tile__v">52</span><span class="sec-tile__s">52 passing, 0 failing</span></div></div>
+              </div>
+              <div class="sec-tile os-window os-window--white os-window--float" data-reveal="pop" data-reveal-delay="60">
+                <div class="os-window__bar"><span class="os-window__title">Fuzz tests</span></div>
+                <div class="os-window__frame"><div class="os-window__body"><span class="sec-tile__v">2</span><span class="sec-tile__s">512 random runs each, passing</span></div></div>
+              </div>
+              <div class="sec-tile os-window os-window--white os-window--float" data-reveal="pop" data-reveal-delay="120">
+                <div class="os-window__bar"><span class="os-window__title">Invariants</span></div>
+                <div class="os-window__frame"><div class="os-window__body"><span class="sec-tile__v">4</span><span class="sec-tile__s">128 runs of 64 random calls, holding</span></div></div>
+              </div>
+              <div class="sec-tile os-window os-window--white os-window--float" data-reveal="pop" data-reveal-delay="180">
+                <div class="os-window__bar"><span class="os-window__title">Fork runs</span></div>
+                <div class="os-window__frame"><div class="os-window__body"><span class="sec-tile__v">4</span><span class="sec-tile__s">real pools, a caller with zero tokens</span></div></div>
+              </div>
+              <div class="sec-tile os-window os-window--pink os-window--bare os-window--float" data-reveal="pop" data-reveal-delay="240">
+                <div class="os-window__bar"><span class="os-window__title">Audits</span></div>
+                <div class="os-window__frame"><div class="os-window__body"><span class="sec-tile__v">0</span><span class="sec-tile__s">no third-party audit yet</span></div></div>
+              </div>
+            </div>
+          </div>
+          <p class="sec-summary-note">forge test, Sep 19, 2026: 58 passed, 0 failed, 0 skipped (52 unit, 2 fuzz, 4 invariant). Fork runs: an anvil fork of Robinhood Chain at block 66,657,028, same day. Every invariant below held in every run.</p>
+        </section>
+
+        <!-- 02 -->
+        <section class="doc-sec" id="scope" aria-labelledby="scope-h">
+          <div class="doc-sec__head"><span class="os-label">02</span><h2 class="doc-h2" id="scope-h">Scope</h2></div>
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Review.Scope</span><span class="os-window__meta"><span class="chip chip--ok" data-engine="chip">LIVE</span></span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <tbody>
+                  <tr><td>Contract</td><td class="mono">Claudeus.sol</td><td>One file, no imports, no libraries.</td></tr>
+                  <tr><td>Compiler</td><td class="mono">solc 0.8.28</td><td>Via IR, optimizer 400 runs, EVM version cancun (transient storage).</td></tr>
+                  <tr><td>Upgrades</td><td class="mono">none</td><td>No proxy, no delegatecall, no self-destruct. The code you read is the code that runs.</td></tr>
+                  <tr><td>Chain</td><td class="mono">Robinhood Chain</td><td>Chain id 4663, an Arbitrum Nitro chain.</td></tr>
+                  <tr><td>Talks to</td><td class="mono">Uniswap v3</td><td>The Uniswap v3 factory and its pools, USDG, WETH and Robinhood stock tokens. Nothing else.</td></tr>
+                  <tr><td>Holds</td><td class="mono">nothing</td><td>No balance between transactions, no allowances, no user deposits.</td></tr>
+                  <tr><td>Status</td><td class="mono">engine</td><td data-engine="status">Deployed, block 141,244,919</td></tr>
+                  <tr><td>Reviewed by</td><td class="mono">its tests</td><td>Unit, fuzz, invariant and fork tests, listed below. No third-party audit yet.</td></tr>
+                </tbody>
+              </table></div>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="doc-sec" id="invariants" aria-labelledby="invariants-h">
+          <div class="doc-sec__head"><span class="os-label">03</span><h2 class="doc-h2" id="invariants-h">Invariants</h2></div>
+          <p>What the engine must never do, how the code enforces it, and which tests check it. Test names are the ones in the suite.</p>
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Invariants</span><span class="os-window__meta">10</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>ID</th><th>Invariant</th><th>Enforced by</th><th>Checked by</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td class="id">I-01</td><td class="wide"><strong>The engine holds nothing between transactions.</strong></td><td class="wide">Profit leaves inside <code>arb</code>. The engine never keeps a balance and never grants an allowance.</td><td class="muted">EngineHoldsNothing (invariant), all fork runs</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-02</td><td class="wide"><strong>Callbacks are authenticated.</strong></td><td class="wide">Transient <code>expectedPool</code> is set before every swap, checked and cleared in the callback. The first callback also checks the hash of its route.</td><td class="muted">4 callback tests, FakeCallbackMidCycle</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-03</td><td class="wide"><strong>Only canonical pools.</strong></td><td class="wide"><code>factory.getPool(token0, token1, fee)</code> must return the pool itself.</td><td class="muted">Route_NonCanonicalPool</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-04</td><td class="wide"><strong>Only USDG, WETH and stock tokens.</strong></td><td class="wide">Every other token needs the stock code hash (or one the owner allowed).</td><td class="muted">Route_DisallowedToken, Owner_StockCodeGuards</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-05</td><td class="wide"><strong>Profit or revert.</strong></td><td class="wide">The cycle must end with more than the first pool took (<code>Unprofitable</code>), and the caller's share must reach <code>minProfit</code> (<code>MinProfit</code>).</td><td class="muted">Arb_Unprofitable, Arb_TooBigBecomesUnprofitable, Arb_MinProfitNotMet</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-06</td><td class="wide"><strong>The fee never exceeds 20%.</strong></td><td class="wide"><code>MAX_FEE_BPS = 2000</code> is a constant; the constructor and <code>setFee</code> revert above it.</td><td class="muted">FeeWithinCap (invariant), Owner_FeeCap, Arb_MaxFee</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-07</td><td class="wide"><strong>Payouts match the reported split.</strong></td><td class="wide"><code>fee = profit × feeBps / 10000</code> to the treasury, the rest to <code>to</code>; the <code>Arb</code> event reports both.</td><td class="muted">PayoutsMatchReportedSplit (invariant), FeeSplitAndProfit (fuzz)</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-08</td><td class="wide"><strong>A quote is what arb realises.</strong></td><td class="wide"><code>quote</code> runs the same swaps and reverts before paying the first pool, so it changes nothing.</td><td class="muted">QuoteMatchesArb (invariant), ProfitMatchesQuote (fuzz), Quote_NoStateChange_AndArbRealisesIt</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-09</td><td class="wide"><strong>No reentry.</strong></td><td class="wide">A transient lock shared by <code>arb</code>, <code>quote</code> and <code>quoteMany</code>; <code>rescue</code> is refused while a cycle runs.</td><td class="muted">5 reentrancy tests</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                  <tr><td class="id">I-10</td><td class="wide"><strong>Later hops fill completely.</strong></td><td class="wide">A partial fill after the first pool reverts (<code>PartialFill</code>). The first pool may fill partly; the cycle then runs on its real amounts.</td><td class="muted">Arb_PartialFillLaterHopReverts, Arb_PartialFillFirstPoolUsesRealDeltas</td><td><span class="chip chip--ok">HOLDS</span></td></tr>
+                </tbody>
+              </table></div>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="doc-sec" id="tests" aria-labelledby="tests-h">
+          <div class="doc-sec__head"><span class="os-label">04</span><h2 class="doc-h2" id="tests-h">Test Coverage</h2></div>
+          <p>Unit tests run the engine against mock Uniswap v3 pools and tokens: every revert path, the fee math, hostile tokens and hostile callers. Fuzz tests throw random fees, sizes and prices at the split and the quote. Invariant tests drive random sequences of cycles, quotes, fee changes and outside trades, and check four properties after every call.</p>
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">forge.test</span><span class="os-window__meta">58 passed</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Group</th><th>What it checks</th><th class="num">Tests</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Constructor</td><td class="wide">Every argument stored; zero addresses, equal quote tokens, an empty code hash and a fee over the cap rejected.</td><td class="num">2</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Cycles that pay</td><td class="wide">Same quote USDG, same quote WETH, cross quote in 3 hops, 4 hops, fee at 0, fee at the cap, a partial fill of the first pool.</td><td class="num">7</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Cycles that revert</td><td class="wide">Expired, paused, zero amount, amount too large, bad recipient, below <code>minProfit</code>, unprofitable, too big to pay, partial fill on a later hop.</td><td class="num">9</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Quotes</td><td class="wide">No state change and arb realises the quote; losing cycles quote; bad routes revert; works while paused; <code>quoteMany</code> mixed and malformed; one gas-hungry <code>quoteMany</code> entry cannot starve the rest; a quote under a state override with empty storage.</td><td class="num">8</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Routes</td><td class="wide">Length, repeated pool, not returning to start, start must be USDG or WETH, pool must trade the held token, non canonical pool, disallowed token.</td><td class="num">7</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Callbacks</td><td class="wide">A direct call, a canonical pool outside a cycle, a pool that never calls back, wrongly signed deltas.</td><td class="num">4</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Reentrancy</td><td class="wide"><code>arb</code>, <code>quote</code> and <code>quoteMany</code> from a token hook, a fake callback mid cycle, <code>rescue</code> mid cycle.</td><td class="num">5</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Tokens</td><td class="wide">A token that returns nothing on transfer works; one that returns false reverts.</td><td class="num">2</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Owner</td><td class="wide">Only the owner, the fee cap, the treasury, code hash guards, renounce always reverts, two step transfer, rescue.</td><td class="num">7</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Donations</td><td class="wide">Tokens sent to the engine stay put and a cycle never spends them.</td><td class="num">1</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Fuzz</td><td class="wide">Fee split and profit; profit matches the quote. 512 runs each.</td><td class="num">2</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                  <tr><td>Invariants</td><td class="wide">Engine holds nothing, payouts match the split, quote matches arb, fee within the cap. 128 runs of 64 calls each.</td><td class="num">4</td><td><span class="chip chip--ok">PASS</span></td></tr>
+                </tbody>
+              </table></div>
+              <p class="table-foot">forge 1.7.1, Sep 19, 2026: 58 passed, 0 failed, 0 skipped.</p>
+            </div></div>
+          </div>
+
+          <h3 class="doc-h3">Fork Runs</h3>
+          <p>The same engine against real Robinhood Chain pools on a local anvil fork. Each run pushes one real pool out of line with a large swap, quotes, then runs <code>arb</code> from a fresh account that holds no tokens at all. It checks the profit reached <code>to</code>, the fee reached the treasury, both match the quote, the pools converged and the engine's balance is zero.</p>
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">fork.e2e</span><span class="os-window__meta">4 passed</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Run</th><th>Route (NVDA)</th><th class="num">Hops</th><th class="num">Gas</th><th class="num">Profit</th><th class="num">Spread after</th></tr></thead>
+                <tbody>
+                  <tr><td class="id">A</td><td class="mono">USDG 0.05% → USDG 0.30%</td><td class="num">2</td><td class="num">329,539</td><td class="num">14.625349 USDG</td><td class="num">35.1 bps</td></tr>
+                  <tr><td class="id">B</td><td class="mono">WETH 0.05% → WETH 0.30%</td><td class="num">2</td><td class="num">357,332</td><td class="num">0.003705 WETH</td><td class="num">35.1 bps</td></tr>
+                  <tr><td class="id">C</td><td class="mono">USDG 0.05% → WETH 0.05% → WETH/USDG 0.01%</td><td class="num">3</td><td class="num">499,105</td><td class="num">93.684510 USDG</td><td class="num">11.0 bps</td></tr>
+                  <tr><td class="id">D</td><td class="mono">USDG 0.05% → WETH 0.05% → WETH 0.30% → USDG 0.30%</td><td class="num">4</td><td class="num">511,560</td><td class="num">3.624151 USDG</td><td class="num">70.3 bps</td></tr>
+                </tbody>
+              </table></div>
+              <p class="table-foot">Block 66,657,028, Sep 19, 2026. Profits come from a gap the test itself opened, not from the market. Spread after is the gross spread left between the route's pools: each landed on its fee band.</p>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="doc-sec" id="risks" aria-labelledby="risks-h">
+          <div class="doc-sec__head"><span class="os-label">05</span><h2 class="doc-h2" id="risks-h">Known Risks</h2></div>
+          <p>What the tests cannot remove. Each one is also in the <a href="/docs#risks">docs</a>.</p>
+          <div class="sec-risk os-window os-window--pink os-window--bare" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-01 · No third-party audit yet</span><span class="chip chip--magenta">OPEN</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p>Only its authors and its tests have reviewed the engine. The tests are listed above, but tests only check what someone thought to check. Use it knowing that.</p></div></div>
+          </div>
+          <div class="sec-risk os-window os-window--white" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-02 · Another bot takes the gap first</span><span class="chip chip--grey">BY DESIGN</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p>Cycles are public and race each other. The one that lands second finds a smaller gap: it reverts with <code>Unprofitable</code> or <code>MinProfit</code> and its caller pays gas. <strong>Mitigation:</strong> the <code>minProfit</code> guard and a short deadline.</p></div></div>
+          </div>
+          <div class="sec-risk os-window os-window--white" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-03 · A quote is exact for one block</span><span class="chip chip--grey">BY DESIGN</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p>Any trade between the quote and the moment a cycle lands can shrink the gap. The cycle then pays less or reverts. It never pays out of your pocket, because nothing of yours is in it.</p></div></div>
+          </div>
+          <div class="sec-risk os-window os-window--white" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-04 · Stock tokens can pause</span><span class="chip chip--grey">EXTERNAL</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p>Robinhood's stock token contracts can pause or restrict transfers. Swaps through a paused stock revert, so every route through it reverts too. The engine holds nothing that could be stuck.</p></div></div>
+          </div>
+          <div class="sec-risk os-window os-window--white" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-05 · One owner key</span><span class="chip chip--grey">BY DESIGN</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p>One key can pause cycles, set the fee up to 20%, change the treasury, allow a new stock code hash and rescue stray tokens (the full list is below). It cannot touch a cycle's funds or yours. Ownership moves in two steps, and renouncing it is disabled: an engine without an owner could never be paused.</p></div></div>
+          </div>
+          <div class="sec-risk os-window os-window--white" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-06 · A wrong code hash widens the token set</span><span class="chip chip--grey">OWNER</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p><code>setStockCode</code> exists for the day Robinhood ships a new token proxy. A wrong hash would let other tokens onto routes. They would still need canonical Uniswap v3 pools and a profitable cycle, and the engine would still hold nothing.</p></div></div>
+          </div>
+          <div class="sec-risk os-window os-window--white" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-07 · Lookalike stock tokens</span><span class="chip chip--grey">BY DESIGN</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p>The code hash check proves a token runs Robinhood's stock token proxy code, not who deployed it: anyone can deploy another copy of that proxy. That cannot hurt the engine, which holds nothing, but a route through a lookalike is the caller's own choice. The app and the keeper only build routes from the stock list in the site's config, matched by address.</p></div></div>
+          </div>
+          <div class="sec-risk os-window os-window--white" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">R-08 · Sequencer and nodes</span><span class="chip chip--grey">EXTERNAL</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><p>Robinhood Chain has one sequencer. If it stops, no cycle settles. Pages read the chain through a read-only proxy; when it fails they show the last snapshot and say so.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="doc-sec" id="owner" aria-labelledby="owner-h">
+          <div class="doc-sec__head"><span class="os-label">06</span><h2 class="doc-h2" id="owner-h">The Owner's Powers</h2></div>
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Owner.Powers</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Power</th><th>Function</th><th>Limit</th></tr></thead>
+                <tbody>
+                  <tr><td>Pause cycles</td><td class="mono">setPaused(bool)</td><td>Stops <code>arb</code> only. <code>quote</code> and <code>quoteMany</code> keep working.</td></tr>
+                  <tr><td>Set the fee</td><td class="mono">setFee(uint16)</td><td>0 to <span data-cfg="maxFeeBps">2000</span> bps (<span data-cfg="maxFeePct">20%</span>) of profit. Reverts above. Today: <span data-cfg="feePct">10%</span>.</td></tr>
+                  <tr><td>Set the treasury</td><td class="mono">setTreasury(address)</td><td>Not the zero address, not the engine itself.</td></tr>
+                  <tr><td>Allow a stock code hash</td><td class="mono">setStockCode(bytes32, bool)</td><td>Adds or removes an extra hash. Cannot touch the built-in stock code hash, zero or the empty hash.</td></tr>
+                  <tr><td>Rescue stray tokens</td><td class="mono">rescue(token, to, amount)</td><td>Tokens or ETH sent to the engine by mistake. Refused while a cycle runs.</td></tr>
+                  <tr><td>Hand over ownership</td><td class="mono">transferOwnership, acceptOwnership</td><td>Two steps: nothing changes until the new owner accepts.</td></tr>
+                  <tr><td>Renounce</td><td class="mono">renounceOwnership()</td><td>Always reverts.</td></tr>
+                </tbody>
+              </table></div>
+            </div></div>
+          </div>
+          <h3 class="doc-h3">The Desk's Owner</h3>
+          <p>The desk and the runner sit around the engine and never replace it: every cycle still goes through the engine's checks and still reverts if it does not pay. The runner has no owner at all. The desk's owner can:</p>
+          <ul class="doc-list">
+            <li>Allow or remove a keeper, open the desk to anyone, or pause it.</li>
+            <li>Set the keeper bounty from 0 to 50% of each cycle's profit.</li>
+            <li>Sweep tokens sent to the desk by mistake, and only the part above what it owes: <code>sweep</code> refuses to touch anything booked to a keeper or to the owner.</li>
+            <li>Hand ownership over in two steps. Renouncing is disabled.</li>
+          </ul>
+          <p>The desk and the runner were each attacked by three independent reviews before deployment. Three low severity defects in the runner were confirmed, fixed and covered by tests; none could move funds.</p>
+          <h3 class="doc-h3">What The Owner Cannot Do</h3>
+          <ul class="doc-list sec-cannot">
+            <li>Change the factory, USDG, WETH or the stock code hash. They are immutables, fixed at deploy.</li>
+            <li>Upgrade the code. There is no proxy.</li>
+            <li>Set the fee above 20%, or take a fee from a cycle that lost.</li>
+            <li>Take a cycle's funds or yours. The engine pays pools only inside their own callbacks, and the split at the end.</li>
+            <li>Stop quotes. Pausing blocks <code>arb</code> only.</li>
+            <li>Move anyone's tokens. Callers approve nothing.</li>
+          </ul>
+        </section>
+
+        <!-- 07 -->
+        <section class="doc-sec" id="deploy" aria-labelledby="deploy-h">
+          <div class="doc-sec__head"><span class="os-label">07</span><h2 class="doc-h2" id="deploy-h">How It Ships</h2></div>
+          <div class="sec-steps">
+            <div class="os-window os-window--white" data-reveal="pop">
+              <div class="os-window__bar"><span class="os-window__title">1 Check</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><p><strong>The deploy script refuses to guess.</strong> It checks the chain id, that the site's ABI and engine code match the build, that the deployer has no pending transactions and enough balance, then prints the plan.</p></div></div>
+            </div>
+            <div class="os-window os-window--white" data-reveal="pop" data-reveal-delay="80">
+              <div class="os-window__bar"><span class="os-window__title">2 Consent</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><p><strong>The owner types deploy.</strong> Nothing broadcasts before that, and the script will not deploy a second engine unless told to on purpose.</p></div></div>
+            </div>
+            <div class="os-window os-window--pink os-window--bare" data-reveal="pop" data-reveal-delay="160">
+              <div class="os-window__bar"><span class="os-window__title">3 Verify</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><p><strong>Read back, then publish.</strong> The script reads the deployed engine back, routes a quote through it, submits the source to Sourcify and only then writes the address into the site's config.</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="doc-sec" id="report" aria-labelledby="report-h">
+          <div class="doc-sec__head"><span class="os-label">08</span><h2 class="doc-h2" id="report-h">Report An Issue</h2></div>
+          <div class="sec-report">
+            <p>Found something? Send a DM to <strong>@claudeusApp</strong> on X with what you found and how to reproduce it. Please give us time to fix an exploitable issue before you post it in public.</p>
+            <a class="cta-link" href="/" data-xlink target="_blank" rel="noopener noreferrer">DM On X</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Introducing Claudeus</title>
+  <meta name="description" content="Flash arbitrage for Robinhood stock tokens: one transaction, no capital, profit or revert. What it is, how a cycle works, and the engine now live on chain.">
+  <link rel="canonical" href="https://claudeus.app/notes/introducing-claudeus">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Introducing Claudeus">
+  <meta property="og:description" content="Flash arbitrage for Robinhood stock tokens: one transaction, no capital, profit or revert. What it is, how a cycle works, and the engine now live on chain.">
+  <meta property="og:url" content="https://claudeus.app/notes/introducing-claudeus">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Introducing Claudeus">
+  <meta name="twitter:description" content="Flash arbitrage for Robinhood stock tokens: one transaction, no capital, profit or revert. What it is, how a cycle works, and the engine now live on chain.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+</head>
+<body data-page="note" data-ground="teal-grey">
+  <header data-shell="nav"></header>
+  <nav class="nt-back" aria-label="Back">
+    <a href="/"><span class="nt-back__mark" aria-hidden="true">∵</span>Back</a>
+    <span aria-hidden="true"><span class="nt-back__mark">⩆</span></span>
+  </nav>
+  <main id="main" class="nt">
+
+    <figure class="nt-cover nt-cover--art nt-cover--martin">
+      <img src="/img/art/ruins-martin-1400.webp" width="1400" height="1125" alt="Ruins of an Ancient City by John Martin: broken temple columns above a wide valley of ruins" fetchpriority="high">
+      <figcaption class="art-credit"><em>Ruins of an Ancient City</em>, John Martin, c. 1810 to 1820. The Cleveland Museum of Art, Open Access</figcaption>
+    </figure>
+
+    <header class="nt-head">
+      <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+      <div class="nt-head__meta">
+        <span class="nt-tag">Company News</span>
+        <time class="nt-date" datetime="2026-09-19">Sep 19, 2026</time>
+      </div>
+      <h1 class="t-display nt-title">Introducing Claudeus</h1>
+      <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+    </header>
+
+    <article class="nt-body">
+      <p class="nt-byline"><em>The Claudeus desk</em></p>
+      <p>The same share of NVIDIA traded at $220.25 in one pool on Robinhood Chain and at $222.49 in another, in the same scan. So why does nobody fix it?</p>
+      <p>Robinhood Chain puts stocks on chain as tokens. Uniswap v3 then lists each token again and again: against USDG, a dollar, and against WETH, at fee tiers of 0.01, 0.05, 0.30 and 1.00%. On Sep 18, 2026 we counted 49 stocks trading in 136 live pools. Each pool keeps its own price, and none of them reads the others.</p>
+      <p>When prices drift apart, somebody should buy the cheap one and sell the rich one. Today that somebody needs capital on both sides, a bot and time. Most people have none of the three, so the gaps either stay open or get closed privately by whoever does.</p>
+      <p>Today we are introducing <strong>Claudeus</strong>: flash arbitrage for Robinhood stock tokens. One contract, one transaction, no capital. You pick a gap, the engine quotes it exactly, and if the cycle pays, you keep <span data-fact="keepPct">90%</span> of the profit. If it does not pay, it does not happen.</p>
+
+      <h2>How A Cycle Works</h2>
+      <p>A cycle is a loop of two to <span data-fact="maxHops">4</span> Uniswap v3 pools that starts and ends in the same token, USDG or WETH. Take a stock that is cheaper in pool A than in pool B:</p>
+      <ol>
+        <li>The engine asks pool A for the stock as a flash swap. Pool A sends the stock first and asks to be paid in a callback.</li>
+        <li>Inside that callback the engine sells the stock in pool B, for more USDG than pool A is owed.</li>
+        <li>It pays pool A exactly what it owes. What is left is the profit.</li>
+        <li>The profit is split: <span data-fact="feePct">10%</span> to the protocol treasury, <span data-fact="keepPct">90%</span> to the address you choose.</li>
+      </ol>
+      <figure class="nt-fig">
+        <svg viewBox="0 0 480 272" role="img" aria-labelledby="nt1-fig-title">
+          <title id="nt1-fig-title">A funnel of four layers: flash the cheap pool, sell in the rich pool, repay the first pool, profit</title>
+          <path class="f-shape" d="M0.5 0.5H479.5L240 271.5Z"/>
+          <path class="f-rule" d="M64 72H416M124.4 140H355.6M177.8 200H302.2"/>
+          <text x="240" y="40" text-anchor="middle">flash the cheap pool</text>
+          <text x="240" y="110" text-anchor="middle">sell in the rich pool</text>
+          <text x="240" y="174" text-anchor="middle">repay the first pool</text>
+          <text x="240" y="226" text-anchor="middle">profit</text>
+        </svg>
+      </figure>
+      <p>All of it happens in one transaction. The engine holds nothing before and nothing after. If the cycle would end with less than it started, the whole transaction reverts and the only cost is gas. A stock quoted in both USDG and WETH can be cycled across the two: buy with USDG, sell for WETH, and turn the WETH back into USDG in the WETH/USDG pool, three hops in one transaction.</p>
+
+      <h2>Old Way, New Way</h2>
+      <div class="nt-table">
+        <table>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Question</span></th><th scope="col">By hand</th><th scope="col">Claudeus</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Capital</td><td>Enough of both tokens to buy and to sell.</td><td><strong>None.</strong> Only gas.</td></tr>
+            <tr><td>Transactions</td><td>Approve, buy, sell: three or more.</td><td><strong>One.</strong></td></tr>
+            <tr><td>Price risk</td><td>The price can move between your buy and your sell.</td><td>Both legs settle in the same transaction.</td></tr>
+            <tr><td>Quote</td><td>Estimated from mid prices.</td><td><strong>Exact.</strong> The engine simulates the whole cycle against live pool state in an eth_call before you sign.</td></tr>
+            <tr><td>Worst case</td><td>A half-done trade and stock you did not want.</td><td>A reverted transaction and its gas.</td></tr>
+            <tr><td>Who can run it</td><td>Whoever has the capital and the bot.</td><td>Anyone with a wallet on Robinhood Chain.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Evidence</h2>
+      <p>We tested the engine on a local fork of Robinhood Chain at block 66,638,841 on Sep 19, 2026. In each run we pushed one real NVDA pool out of line with a large swap, quoted the cycle, and ran it from an account that held no tokens at all.</p>
+      <h3>Two pools, one quote token</h3>
+      <p>On the route NVDA/USDG 0.05% to NVDA/USDG 0.30%, the engine took 6,523.66 USDG from the first pool and returned 6,577.03. The profit of 53.37 USDG split into 48.03 for the caller and 5.34 for the treasury. The caller started with zero USDG. Gas used: 330,171.</p>
+      <h3>Across quote tokens</h3>
+      <p>On the three-hop route NVDA/USDG 0.05% to NVDA/WETH 0.05% to WETH/USDG 0.01%, the engine cycled 41,268.63 USDG and kept a profit of 142.63 USDG, of which 14.26 went to the treasury. Gas used: 548,848.</p>
+      <h5>Nuance</h5>
+      <ul>
+        <li>These are fork runs with a gap we opened ourselves. On the live chain gaps are usually smaller, and other bots are watching the same pools.</li>
+        <li>After every run, the gap between the pools closed to the sum of their fees and no further. Why that is the rule is the subject of <a href="/notes/fee-bands">Inside The Fee Band</a>.</li>
+        <li>Gas figures are execution gas on the fork. On the live chain the node adds a small L1 data component.</li>
+      </ul>
+
+      <h2>What Is Live Today</h2>
+      <p>The scan, the quote and the run all work now, in the <a href="/app">app</a> and on the <a href="/oracle">oracle</a> page. The engine is deployed on Robinhood Chain at block 141,244,919, with its source verified on Sourcify, so the numbers you see are the deployed engine's own answers against live pools. The run button reads Run Cycle when a cycle pays.</p>
+      <p>$CLAUDEUS: no page on this site shows a buy link or a contract address for it right now. When one is posted it will sit in the Copy CA button in the top bar, and any other address that claims to be it is not ours.</p>
+
+      <h3>We Give A FAQ</h3>
+      <div class="nt-faq">
+        <details class="nt-faq__item">
+          <summary class="nt-faq__q"><span>Do I need capital to run a cycle?</span><span class="nt-faq__icon" aria-hidden="true"></span></summary>
+          <div class="nt-faq__a"><p>No. The first pool lends the first leg for the length of the transaction. You pay gas, and nothing leaves your wallet if the cycle reverts.</p></div>
+        </details>
+        <details class="nt-faq__item">
+          <summary class="nt-faq__q"><span>What if somebody closes the gap before me?</span><span class="nt-faq__icon" aria-hidden="true"></span></summary>
+          <div class="nt-faq__a"><p>Then your cycle no longer ends in profit, so it reverts. You pay the gas of a failed transaction and nothing else. You can also set a minimum you want to receive; below it, the cycle reverts too.</p></div>
+        </details>
+        <details class="nt-faq__item">
+          <summary class="nt-faq__q"><span>Which pools and tokens can the engine touch?</span><span class="nt-faq__icon" aria-hidden="true"></span></summary>
+          <div class="nt-faq__a"><p>Only canonical Uniswap v3 pools, the ones the factory lists for their pair and fee, and only USDG, WETH or Robinhood stock tokens, recognised by their contract code.</p></div>
+        </details>
+        <details class="nt-faq__item">
+          <summary class="nt-faq__q"><span>What does the protocol take?</span><span class="nt-faq__icon" aria-hidden="true"></span></summary>
+          <div class="nt-faq__a"><p><span data-fact="feePct">10%</span> of the profit of a successful cycle. Nothing on a revert, and never a share of the size. The contract caps the fee at <span data-fact="maxFeePct">20%</span>.</p></div>
+        </details>
+        <details class="nt-faq__item">
+          <summary class="nt-faq__q"><span>Is profit guaranteed?</span><span class="nt-faq__icon" aria-hidden="true"></span></summary>
+          <div class="nt-faq__a"><p>No. A quote is exact for the state it was made against, and pools move every block. What is guaranteed is the other side: a cycle that does not pay does not settle.</p></div>
+        </details>
+      </div>
+    </article>
+
+    <div class="ascii-sep pg-marks" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

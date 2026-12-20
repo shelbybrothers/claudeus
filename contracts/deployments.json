@@ -1,0 +1,11 @@
+{
+  "chainId": 4663,
+  "engine": "0xF7D2E3d8302c3f77F938e19cC11636ffd64d4ef4",
+  "block": 141244919,
+  "tx": "0x6dcfec8c16b616f300b5e168a2b99779241395a41d3435a2cf7c686925f56ad6",
+  "owner": "0xe7Cf57cAeE65C644218ddeE6c225d8E5D851A64c",
+  "treasury": "0xe7Cf57cAeE65C644218ddeE6c225d8E5D851A64c",
+  "feeBps": 1000,
+  "stockCodehash": "0x6c1fdd40002dcb440c7fff6a84171404d279ccb057803b65826f7546acd65630",
+  "deployedAt": "2026-12-18T16:00:44Z"
+}

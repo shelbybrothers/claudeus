@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Docs</title>
+  <meta name="description" content="How Claudeus works: the flash cycle, routes and fee bands, exact quotes, fees, risks, and the engine ABI for bots.">
+  <link rel="canonical" href="https://claudeus.app/docs">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Docs">
+  <meta property="og:description" content="How Claudeus works: the flash cycle, routes and fee bands, exact quotes, fees, risks, and the engine ABI for bots.">
+  <meta property="og:url" content="https://claudeus.app/docs">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Docs">
+  <meta name="twitter:description" content="How Claudeus works: the flash cycle, routes and fee bands, exact quotes, fees, risks, and the engine ABI for bots.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/docs.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/docs.js"></script>
+</head>
+<body data-page="docs" data-ground="teal-grey">
+  <header data-shell="nav"></header>
+  <main id="main">
+
+    <!-- head: image band, tag chip, date, huge title -->
+    <div class="doc-top">
+      <div class="doc-band dot-grid dot-grid--framed" aria-hidden="true">
+        <img class="doc-band__blob doc-band__blob--a" src="/img/ts/dither-blob-2.png" width="4096" height="4096" alt="">
+        <img class="doc-band__blob doc-band__blob--b" src="/img/ts/dither-blob-3.png" width="4096" height="4096" alt="">
+        <img class="doc-band__blob doc-band__blob--c" src="/img/ts/dither-blob-1.png" width="4096" height="4096" alt="">
+        <div class="doc-band__win win-abi os-window os-window--dark os-window--float code-win" data-reveal="pop">
+          <div class="os-window__bar"><span class="os-window__title">Claudeus.sol</span><span class="os-window__meta">arb</span></div>
+          <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code><span class="k">function</span> arb(
+  address[] pools, address start,
+  uint256 amountIn, uint256 minProfit,
+  address to, uint256 deadline
+) <span class="k">returns</span> (uint256 profit, uint256 fee)</code></pre></div></div>
+        </div>
+        <div class="doc-band__win win-tags os-window os-window--white os-window--float" data-reveal="pop" data-reveal-delay="120">
+          <div class="os-window__bar"><span class="os-window__title">Built.On</span></div>
+          <div class="os-window__frame"><div class="os-window__body"><span class="os-tag">uniswap v3</span><span class="os-tag">robinhood chain</span><span class="os-tag">flash swaps</span></div></div>
+        </div>
+        <div class="doc-band__win win-live os-window os-window--pink os-window--bare os-window--float" data-reveal="pop" data-reveal-delay="200">
+          <div class="os-window__bar"><span class="os-window__title">Universe.Live</span></div>
+          <div class="os-window__frame"><div class="os-window__body">
+            <dl class="kv">
+              <dt>Stocks</dt><dd><span class="live is-loading" data-live="stocks">reading</span></dd>
+              <dt>Live pools</dt><dd><span class="live is-loading" data-live="pools">reading</span></dd>
+              <dt>Open gaps</dt><dd><span class="live is-loading" data-live="open">reading</span></dd>
+              <dt>Block</dt><dd><span class="live is-loading" data-live="block">reading</span></dd>
+            </dl>
+            <span class="live-note" data-live-note></span>
+          </div></div>
+        </div>
+      </div>
+
+      <header class="doc-head frame-corners">
+        <div class="doc-head__meta">
+          <span class="os-label os-label--tag">Docs</span>
+          <span class="doc-head__date">Sep 19, 2026</span>
+        </div>
+        <h1 class="doc-title t-display">How Claudeus Works</h1>
+        <p class="doc-sub t-lead">Flash arbitrage for Robinhood stock tokens, plainly. What a cycle does, how routes and fees work, how to quote and run one, what can go wrong, and how bots call the engine.</p>
+      </header>
+    </div>
+
+    <div class="doc-layout">
+      <!-- sidebar: highlights the section in view; a sticky drop-down under 810 px -->
+      <nav class="doc-toc os-window" aria-label="On this page" data-toc>
+        <div class="os-window__bar"><span class="os-window__title">Contents</span><span class="os-window__meta" data-toc-count>01/11</span></div>
+        <div class="os-window__frame"><div class="os-window__body">
+          <button class="doc-toc__bar-btn" type="button" aria-expanded="false" aria-controls="doc-toc-panel" data-toc-toggle>
+            <span><b data-toc-num>01</b> <span data-toc-label>Overview</span></span>
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <div class="doc-toc__panel" id="doc-toc-panel">
+            <ol class="doc-toc__list">
+              <li><a class="doc-toc__link" href="#overview"><span>01</span>Overview</a></li>
+              <li><a class="doc-toc__link" href="#cycle"><span>02</span>How A Cycle Works</a></li>
+              <li><a class="doc-toc__link" href="#routes"><span>03</span>Routes And Fee Bands</a></li>
+              <li><a class="doc-toc__link" href="#quotes"><span>04</span>Quotes</a></li>
+              <li><a class="doc-toc__link" href="#running"><span>05</span>Running A Cycle</a></li>
+              <li><a class="doc-toc__link" href="#fees"><span>06</span>Fees</a></li>
+              <li><a class="doc-toc__link" href="#risks"><span>07</span>Risks</a></li>
+              <li><a class="doc-toc__link" href="#bots"><span>08</span>For Bots</a></li>
+              <li><a class="doc-toc__link" href="#security"><span>09</span>Security</a></li>
+              <li><a class="doc-toc__link" href="#faq"><span>10</span>FAQ</a></li>
+              <li><a class="doc-toc__link" href="#glossary"><span>11</span>Glossary</a></li>
+            </ol>
+            <div class="doc-toc__progress" aria-hidden="true"><i data-toc-progress></i></div>
+          </div>
+        </div></div>
+      </nav>
+
+      <article class="doc-body prose">
+
+        <!-- 01 -->
+        <section class="doc-sec" id="overview" aria-labelledby="overview-h">
+          <div class="doc-sec__head"><span class="os-label">01</span><h2 class="doc-h2" id="overview-h">Overview</h2></div>
+          <p><strong>Claudeus is flash arbitrage for Robinhood stock tokens on Robinhood Chain.</strong> The same stock token (NVDA, GLD, SPY and the rest) trades in several Uniswap v3 pools at once: against USDG, a 6 decimal dollar, and against WETH, at fee tiers of 0.01, 0.05, 0.30 and 1.00%. Nobody keeps those pools in line, so they drift apart.</p>
+          <p>Claudeus closes the gap in one transaction. The engine flash-swaps the cheap pool, sells in the rich pool, repays the first pool from the proceeds and keeps the difference. <strong>You bring no capital, only gas.</strong> If the cycle does not end with a profit it reverts, so the worst case is the gas of a failed transaction. The protocol keeps 10% of the profit, never of the size. You keep 90%.</p>
+          <p>The pool scan of <span data-cfg="scanDate">Nov 21, 2026</span> found <strong><span data-cfg="stocks">40</span> stocks</strong> trading in <strong><span data-cfg="pools">107</span> pools</strong> (<span data-cfg="usdgPools">90</span> against USDG, <span data-cfg="wethPools">46</span> against WETH). The window at the top of this page reads the same pools live from chain.</p>
+          <h3 class="doc-h3">Where To Start</h3>
+          <ul class="doc-list">
+            <li><a href="/app">The app</a>: scan every stock, pick a route, get an exact quote, run the cycle.</li>
+            <li><a href="/oracle">The oracle</a>: one consensus price per stock across its pools, with a 30 minute TWAP and the spread between pools.</li>
+            <li><a href="#bots">For bots</a>: the engine ABI, an ethers example and the keeper script.</li>
+            <li><a href="/security">Security</a>: invariants, tests, the owner's powers and the known risks.</li>
+          </ul>
+        </section>
+
+        <!-- 02 -->
+        <section class="doc-sec" id="cycle" aria-labelledby="cycle-h">
+          <div class="doc-sec__head"><span class="os-label">02</span><h2 class="doc-h2" id="cycle-h">How A Cycle Works</h2></div>
+          <p>A cycle is a loop through 2 to 4 pools that starts and ends in the same token, USDG or WETH. Uniswap v3 pays out first and collects afterwards, inside a callback. The engine uses that window to run the whole loop before it owes anything.</p>
+
+          <ol class="doc-flow" aria-label="The five steps of a cycle">
+            <li><div class="os-window os-window--white" data-reveal="pop">
+              <div class="os-window__bar"><span class="os-window__title">1 Borrow</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><span class="doc-flow__big">Pool A</span><span class="doc-flow__txt">The cheap pool sends the stock first. The engine owes it USDG.</span></div></div>
+            </div></li>
+            <li><div class="os-window os-window--white" data-reveal="pop" data-reveal-delay="80">
+              <div class="os-window__bar"><span class="os-window__title">2 Sell</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><span class="doc-flow__big">Pool B</span><span class="doc-flow__txt">Inside A's callback, the engine sells the stock where it is rich.</span></div></div>
+            </div></li>
+            <li><div class="os-window os-window--white" data-reveal="pop" data-reveal-delay="160">
+              <div class="os-window__bar"><span class="os-window__title">3 Check</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><span class="doc-flow__big">Out &gt; Owed</span><span class="doc-flow__txt">It must now hold more USDG than A is owed. If not, everything reverts.</span></div></div>
+            </div></li>
+            <li><div class="os-window os-window--white" data-reveal="pop" data-reveal-delay="240">
+              <div class="os-window__bar"><span class="os-window__title">4 Repay</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><span class="doc-flow__big">Pool A</span><span class="doc-flow__txt">Pool A gets exactly what it is owed, from the proceeds.</span></div></div>
+            </div></li>
+            <li><div class="os-window os-window--pink os-window--bare" data-reveal="pop" data-reveal-delay="320">
+              <div class="os-window__bar"><span class="os-window__title">5 Split</span></div>
+              <div class="os-window__frame"><div class="os-window__body"><span class="doc-flow__big">90 / 10</span><span class="doc-flow__txt">90% of the profit to you, 10% to the treasury. Same transaction.</span></div></div>
+            </div></li>
+          </ol>
+
+          <h3 class="doc-h3">Step By Step</h3>
+          <ol class="doc-list">
+            <li><strong>Validate.</strong> 2 to 4 distinct pools. Each one must be canonical: the Uniswap v3 factory's <code>getPool(token0, token1, fee)</code> returns that exact pool. Every token on the path must be USDG, WETH or a Robinhood stock token, recognised by its runtime code hash. The path must come back to the start token.</li>
+            <li><strong>Borrow.</strong> The engine calls <code>swap</code> on the first pool with an exact input of <code>amountIn</code> of the start token. The pool sends its output (the stock) first and asks for payment in <code>uniswapV3SwapCallback</code>.</li>
+            <li><strong>Run the rest.</strong> Inside that callback the engine holds the stock. It runs hops 2 to n. Each later hop pays its own callback from what the previous hop delivered, and must fill completely.</li>
+            <li><strong>Repay.</strong> The engine ends holding <code>amountOut</code> of the start token. It requires <code>amountOut &gt; owed</code>, pays the first pool exactly what it took, and returns.</li>
+            <li><strong>Split.</strong> <code>profit = amountOut − owed</code>. The fee is <code>profit × feeBps / 10000</code> and goes to the treasury; the rest goes to <code>to</code>, and must be at least <code>minProfit</code>. The engine emits <code>Arb</code>.</li>
+          </ol>
+          <p>If the first pool fills only part of <code>amountIn</code>, the cycle runs on the real amounts the pool reports. Nothing stays in the engine: it holds no funds between transactions, never grants an allowance and never asks you for one.</p>
+
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Example.Cycle</span><span class="os-window__meta">fork test A</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Leg</th><th class="num">USDG</th><th>What happens</th></tr></thead>
+                <tbody>
+                  <tr><td>Borrow</td><td class="num">3,440.733614</td><td>Paid into NVDA/USDG 0.05% for NVDA, owed until the end</td></tr>
+                  <tr><td>Sell</td><td class="num">3,455.358963</td><td>NVDA sold in NVDA/USDG 0.30%</td></tr>
+                  <tr><td>Profit</td><td class="num">14.625349</td><td>Out minus owed</td></tr>
+                  <tr><td>Fee 10%</td><td class="num">1.462534</td><td>To the treasury</td></tr>
+                  <tr><td>To you</td><td class="num">13.162815</td><td>The caller started with zero USDG</td></tr>
+                </tbody>
+              </table></div>
+              <p class="table-foot">A real cycle on an anvil fork of Robinhood Chain (block 66,657,028, Sep 19, 2026) after a large test swap pushed one pool out of line. Gas used: 329,539.</p>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="doc-sec" id="routes" aria-labelledby="routes-h">
+          <div class="doc-sec__head"><span class="os-label">03</span><h2 class="doc-h2" id="routes-h">Routes And Fee Bands</h2></div>
+          <p>A route is the ordered list of pools a cycle passes through. It buys the stock where it is cheap and sells it where it is rich, and it always comes home to the token it started with.</p>
+
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Route.Types</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Type</th><th class="num">Hops</th><th>Path</th><th>Example label</th></tr></thead>
+                <tbody>
+                  <tr><td>Same quote</td><td class="num">2</td><td class="mono">USDG → stock → USDG</td><td class="muted">Buy USDG 0.05% · Sell USDG 0.30%</td></tr>
+                  <tr><td>Same quote</td><td class="num">2</td><td class="mono">WETH → stock → WETH</td><td class="muted">Buy WETH 0.05% · Sell WETH 0.30%</td></tr>
+                  <tr><td>Cross quote</td><td class="num">3</td><td class="mono">USDG → stock → WETH → USDG</td><td class="muted">Buy USDG 0.05% · Sell WETH 0.05%, home through WETH/USDG 0.01%</td></tr>
+                  <tr><td>Four hops</td><td class="num">4</td><td class="mono">USDG → stock → WETH → stock → USDG</td><td class="muted">Two gaps of the same stock in one cycle</td></tr>
+                </tbody>
+              </table></div>
+            </div></div>
+          </div>
+
+          <h3 class="doc-h3">The Fee Band</h3>
+          <p>Every hop pays its pool's fee to that pool's liquidity providers. A gap only pays when the price difference between two pools is wider than the fees on the path between them. That sum is the <strong>fee band</strong>. Buying in a 0.05% pool and selling in a 0.30% pool costs 35 bps, so the two prices must sit more than 35 bps apart before a single dollar of profit exists.</p>
+
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Fee.Bands</span><span class="os-window__meta">bps, two hops</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Buy in / sell in</th><th class="num">0.01%</th><th class="num">0.05%</th><th class="num">0.30%</th><th class="num">1.00%</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">0.01%</td><td class="num">2</td><td class="num">6</td><td class="num">31</td><td class="num">101</td></tr>
+                  <tr><td class="mono">0.05%</td><td class="num">6</td><td class="num">10</td><td class="num">35</td><td class="num">105</td></tr>
+                  <tr><td class="mono">0.30%</td><td class="num">31</td><td class="num">35</td><td class="num">60</td><td class="num">130</td></tr>
+                  <tr><td class="mono">1.00%</td><td class="num">101</td><td class="num">105</td><td class="num">130</td><td class="num">200</td></tr>
+                </tbody>
+              </table></div>
+              <p class="table-foot">A cross quote route adds the 0.01% WETH/USDG hop (1 bp). A stock whose pools sit inside their band reads In band; above it, Open.</p>
+            </div></div>
+          </div>
+
+          <h3 class="doc-h3">Mid Edge And Size</h3>
+          <p>The <strong>mid edge</strong> of a route is what a tiny cycle would earn at the pools' current prices after their fees: the product over every hop of price × (1 − fee), minus one. It is roughly the gross spread minus the fee band. It is the edge at zero size, not a profit.</p>
+          <p>Real size moves prices. The first pool gets more expensive as you buy, the second cheaper as you sell. Profit rises with size, peaks, then falls, and the peak is usually well before the gap is gone. The app's <strong>Best size</strong> finds it: one <code>quoteMany</code> call over a size grid, then a few rounds of refinement around the best point.</p>
+          <p>A cycle closes a gap down to the fee band and no further, because past that point the next dollar loses money. The fork tests show it: after each cycle the gross spread sat exactly on its band.</p>
+
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Gap.Closes</span><span class="os-window__meta">fork tests</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Route (NVDA)</th><th class="num">Band</th><th class="num">Pushed to</th><th class="num">After cycle</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">USDG 0.05% → USDG 0.30%</td><td class="num">35 bps</td><td class="num">121.4 bps</td><td class="num">35.1 bps</td></tr>
+                  <tr><td class="mono">WETH 0.05% → WETH 0.30%</td><td class="num">35 bps</td><td class="num">71.7 bps</td><td class="num">35.1 bps</td></tr>
+                  <tr><td class="mono">USDG 0.05% → WETH 0.05% → WETH/USDG 0.01%</td><td class="num">11 bps</td><td class="num">68.4 bps</td><td class="num">11.0 bps</td></tr>
+                  <tr><td class="mono">USDG 0.05% → WETH 0.05% → WETH 0.30% → USDG 0.30%</td><td class="num">70 bps</td><td class="num">117.3 bps</td><td class="num">70.3 bps</td></tr>
+                </tbody>
+              </table></div>
+              <p class="table-foot">Gross spread between the route's pools on an anvil fork of Robinhood Chain (block 66,657,028, Sep 19, 2026): after a test swap pushed one pool, and after one arb from an account holding zero tokens.</p>
+            </div></div>
+          </div>
+
+          <h3 class="doc-h3">Widest Gaps Right Now</h3>
+          <p>Read live from chain: every stock's best route by mid edge. A positive mid edge means the gap is wider than its fee band.</p>
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Gaps.Live</span><span class="os-window__meta" data-live="gapsMeta">reading</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <thead><tr><th>Stock</th><th class="num hide-sm">Pools</th><th class="num">Spread</th><th class="hide-sm">Best route</th><th class="num">Mid edge</th></tr></thead>
+                <tbody data-live-gaps>
+                  <tr><td colspan="5"><span class="live is-loading">reading chain</span></td></tr>
+                </tbody>
+              </table></div>
+              <p class="table-foot"><span data-live-gaps-note>Spread is the widest price difference between a stock's live pools. The app has every stock and every route.</span></p>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="doc-sec" id="quotes" aria-labelledby="quotes-h">
+          <div class="doc-sec__head"><span class="os-label">04</span><h2 class="doc-h2" id="quotes-h">Quotes</h2></div>
+          <p>Quotes are not estimates. <code>quote(pools, start, amountIn)</code> runs the whole cycle against live pool state: the real swaps, the real ticks, the real fees. Inside the first pool's callback, after the last hop and before the first pool is paid, it reverts with <code>Quoted(amountInUsed, amountOut)</code>. The engine catches that revert and returns the two numbers. Nothing changes on chain.</p>
+          <ul class="doc-list">
+            <li><strong>Unprofitable cycles quote too.</strong> The quote stops before the profit check, so it tells you how much a cycle would lose as well as how much it would make.</li>
+            <li><strong>Not a view.</strong> <code>quote</code> runs swaps, so call it with <code>eth_call</code> (in ethers: <code>staticCall</code>), never in a transaction.</li>
+            <li><strong>Many at once.</strong> <code>quoteMany(routes, starts, amounts)</code> quotes a list of routes and sizes in one call. An entry that fails returns <code>ok = false</code> instead of failing the batch, and each entry may burn at most 10 million gas, so one oversized size cannot starve the rest.</li>
+            <li><strong>No storage needed.</strong> The engine's factory, USDG, WETH and stock code hash live in its code, not its storage. So the compiled engine can be placed at an unused address with an <code>eth_call</code> state override and quote with empty storage. That is how the app quoted before deploy; it now quotes the deployed engine, and the numbers match.</li>
+          </ul>
+          <div class="os-window os-window--pink os-window--bare doc-note" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Note</span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <p><strong>A quote is exact for the block it reads.</strong> Blocks on Robinhood Chain come about every 0.1 seconds and any trade can move a pool. By the time your transaction lands the gap can be smaller, or gone. That is what the <code>minProfit</code> guard is for.</p>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="doc-sec" id="running" aria-labelledby="running-h">
+          <div class="doc-sec__head"><span class="os-label">05</span><h2 class="doc-h2" id="running-h">Running A Cycle</h2></div>
+          <p>In the app, a cycle is four clicks and one signature. You need a wallet on Robinhood Chain with a little ETH for gas. You never approve a token.</p>
+          <ol class="doc-list">
+            <li><strong>Scan.</strong> The Scan tab lists every stock with its pools, spread, best route and net edge after pool fees. Pick one marked <strong>Open</strong>.</li>
+            <li><strong>Route.</strong> Pick a route, press <strong>Best size</strong>, and read the exact quote: cycle size, gross profit, the 10% protocol fee, the gas estimate and what you receive.</li>
+            <li><strong>Guard.</strong> Choose the least you accept: 25, 50 or 75% of your quoted share. It becomes <code>minProfit</code>. If the gap shrinks below it before your transaction lands, the cycle reverts instead of paying you less.</li>
+            <li><strong>Run.</strong> Press <strong>Run Cycle</strong> and sign. The button reads <strong>No Gap Right Now</strong> when the quote is not positive.</li>
+          </ol>
+          <p>After it lands, the app shows the real profit from the receipt's <code>Arb</code> event and links the transaction. If it reverts, the app says why in plain words.</p>
+
+          <div class="doc-grid2">
+            <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+              <div class="os-window__bar"><span class="os-window__title">Gas.Used</span><span class="os-window__meta">per cycle</span></div>
+              <div class="os-window__frame"><div class="os-window__body">
+                <table class="doc-table">
+                  <thead><tr><th>Cycle</th><th class="num">Gas</th></tr></thead>
+                  <tbody>
+                    <tr><td>2 hops, USDG</td><td class="num">329,539</td></tr>
+                    <tr><td>2 hops, WETH</td><td class="num">357,332</td></tr>
+                    <tr><td>3 hops</td><td class="num">499,105</td></tr>
+                    <tr><td>4 hops</td><td class="num">511,560</td></tr>
+                  </tbody>
+                </table>
+                <p class="table-foot">L2 execution gas of arb in the fork runs (block 66,657,028, Sep 19, 2026). It moves with the ticks a swap crosses. The live node adds a small L1 data part, which the app asks the node for.</p>
+              </div></div>
+            </div>
+            <div class="os-window os-window--white table-win" data-reveal="pop-sm" data-reveal-delay="80">
+              <div class="os-window__bar"><span class="os-window__title">Reverts.Plain</span></div>
+              <div class="os-window__frame"><div class="os-window__body">
+                <table class="doc-table">
+                  <thead><tr><th>Error</th><th>Means</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">Unprofitable</td><td>The gap closed. Nothing moved but gas.</td></tr>
+                    <tr><td class="mono">MinProfit</td><td>It still paid, but less than your guard.</td></tr>
+                    <tr><td class="mono">Expired</td><td>Past the deadline. Quote again.</td></tr>
+                    <tr><td class="mono">IsPaused</td><td>The owner paused cycles. Quotes still work.</td></tr>
+                    <tr><td class="mono">PartialFill</td><td>A later pool could not fill the size.</td></tr>
+                  </tbody>
+                </table>
+              </div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="doc-sec" id="fees" aria-labelledby="fees-h">
+          <div class="doc-sec__head"><span class="os-label">06</span><h2 class="doc-h2" id="fees-h">Fees</h2></div>
+          <ul class="doc-list">
+            <li><strong><span data-cfg="feePct">10%</span> of the profit, never of the size.</strong> The engine's <code>feeBps</code> is <span data-cfg="feeBps">1000</span>. In fork test A a cycle of 3,440.73 USDG made 14.625349 USDG: 1.462534 went to the treasury and 13.162815 to the caller.</li>
+            <li><strong>Zero on a loss.</strong> A cycle without profit reverts, so there is nothing to take a share of. You pay the gas of the failed transaction.</li>
+            <li><strong>Same transaction, same token.</strong> The fee is paid in the start token (USDG or WETH) to the treasury inside the cycle. It rounds down.</li>
+            <li><strong>Capped at <span data-cfg="maxFeePct">20%</span> in the code.</strong> <code>MAX_FEE_BPS</code> is a constant of <span data-cfg="maxFeeBps">2000</span>. The owner can set the fee anywhere from 0 to 20% and never above.</li>
+            <li><strong>Pool fees are not ours.</strong> Each hop pays its Uniswap fee (0.01, 0.05, 0.30 or 1.00%) to that pool's liquidity providers. Every quote already includes them.</li>
+            <li><strong>Gas is yours.</strong> Paid in ETH on Robinhood Chain, a few cents for a cycle.</li>
+          </ul>
+          <p>The engine is the authority on the live fee: read <code>feeBps()</code>. Your <code>minProfit</code> is what you want to <em>receive</em>, after the fee.</p>
+        </section>
+
+        <!-- 07 -->
+        <section class="doc-sec" id="risks" aria-labelledby="risks-h">
+          <div class="doc-sec__head"><span class="os-label">07</span><h2 class="doc-h2" id="risks-h">Risks</h2></div>
+          <p>Flash cycles cannot lose your principal, because there is none. They can still cost you, and nothing here is guaranteed.</p>
+          <ul class="doc-list">
+            <li><strong>Profit is not guaranteed.</strong> A quote is exact for one block. The pools can move before your transaction lands.</li>
+            <li><strong>Another bot can take the gap first.</strong> Then your cycle no longer pays, reverts, and costs you gas.</li>
+            <li><strong>A cycle that no longer pays reverts and costs gas.</strong> Every failed attempt costs that transaction's gas and nothing else.</li>
+            <li><strong>Stock tokens are Robinhood's.</strong> Their token contracts can pause or restrict transfers. While a stock is paused, every route through it reverts.</li>
+            <li><strong>Lookalike tokens.</strong> The engine recognises stock tokens by their proxy code, not by who deployed them, so a copy of that proxy passes the check. It cannot hurt the engine, which holds nothing, but a hand-built route through one is the caller's choice. The app and the keeper only build routes from the stock list in the config.</li>
+            <li><strong>Contract risk.</strong> The engine is covered by unit, fuzz, invariant and fork tests, and has <strong>not had a third-party audit yet</strong>. See <a href="/security">Security</a>.</li>
+            <li><strong>Owner powers.</strong> One owner key can pause cycles and set the fee anywhere up to 20%. It cannot touch a cycle's funds or yours.</li>
+            <li><strong>Chain and data.</strong> Robinhood Chain is an Arbitrum Nitro chain with one sequencer: if it stops, nothing settles. If our read proxy fails, pages show the last snapshot with its date.</li>
+            <li><strong>Not advice.</strong> Claudeus is software, not a broker, and gives no investment advice. It is not affiliated with Robinhood or Uniswap.</li>
+          </ul>
+        </section>
+
+        <!-- 08 -->
+        <section class="doc-sec" id="bots" aria-labelledby="bots-h">
+          <div class="doc-sec__head"><span class="os-label">08</span><h2 class="doc-h2" id="bots-h">For Bots</h2></div>
+          <p>The engine is public: anyone can call <code>arb</code>, from a wallet or a script, and the protocol fee is the same for everyone. The ABI and the pool list ship with the site as plain ES modules: <code>/js/abi.js</code> (<code>ENGINE_ABI</code>) and <code>/js/config.js</code> (<code>ENGINE</code>, <code>USDG</code>, <code>WETH</code> and <code>UNIVERSE</code>, every stock with its pools). This page never prints an address: read <code>ENGINE.address</code> from the config, where it carries the deployed engine and its deploy block.</p>
+
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">ENGINE_ABI (core)</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code><span class="k">function</span> <span class="f">arb</span>(address[] pools, address start, uint256 amountIn, uint256 minProfit, address to, uint256 deadline) returns (uint256 profit, uint256 fee)
+<span class="k">function</span> <span class="f">quote</span>(address[] pools, address start, uint256 amountIn) returns (uint256 amountInUsed, uint256 amountOut)
+<span class="k">function</span> <span class="f">quoteMany</span>(address[][] routes, address[] starts, uint256[] amounts) returns (uint256[] amountInUsed, uint256[] amountOut, bool[] ok)
+<span class="k">function</span> <span class="f">path</span>(address[] pools, address start) view returns (address[] tokens)
+<span class="k">function</span> feeBps() view returns (uint16)
+<span class="k">function</span> MAX_FEE_BPS() view returns (uint16)
+<span class="k">function</span> MAX_HOPS() view returns (uint8)
+<span class="k">function</span> paused() view returns (bool)
+<span class="k">event</span> Arb(address indexed caller, address indexed to, address indexed start, address[] pools, uint256 amountIn, uint256 amountOut, uint256 profit, uint256 fee)
+<span class="k">error</span> Unprofitable(uint256 amountInUsed, uint256 amountOut)
+<span class="k">error</span> MinProfit(uint256 received, uint256 minProfit)
+<span class="k">error</span> Quoted(uint256 amountInUsed, uint256 amountOut)</code></pre></div></div>
+          </div>
+          <details class="os-window os-window--dark code-win" data-abi-full>
+            <summary class="os-window__bar"><span class="os-window__title">ENGINE_ABI (full, from /js/abi.js)</span><span class="os-window__meta">open</span></summary>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code data-abi-list>Loading the ABI from /js/abi.js.</code></pre></div></div>
+          </details>
+
+          <h3 class="doc-h3">Many Candidates In One Transaction</h3>
+          <p>A route you quoted can be gone by the time you land. The runner takes up to 16 candidate cycles, best first, tries each through the engine under its own gas cap, and keeps the first that pays. The engine pays your <code>to</code> directly, so the runner holds nothing. If none pay it reverts with <code>NoneProfitable(tried, outOfGas)</code>; a high <code>outOfGas</code> means raise the cap. It deploys next to the engine, and its address goes in <code>PERIPHERY.runner</code> in the config.</p>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">ClaudeusRunner</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code><span class="k">function</span> <span class="f">runFirstProfitable</span>(address[][] routes, address[] starts, uint256[] amounts, uint256[] minProfits, address to, uint256 deadline, uint256 gasPerCandidate) returns (uint256 index, uint256 profit, uint256 fee)
+<span class="k">error</span> NoneProfitable(uint256 tried, uint256 outOfGas)
+<span class="k">error</span> NotEnoughGas(uint256 tried)</code></pre></div></div>
+          </div>
+          <p>Pass 800,000 or more as <code>gasPerCandidate</code>: a 4 hop cycle used about 512,000 on a mainnet fork.</p>
+
+          <h3 class="doc-h3">The Desk</h3>
+          <p>The desk runs cycles with itself as the recipient, books a share of each profit for whoever ran it and the rest for its owner, and each side withdraws with <code>claim(token)</code>. It is closed to the keepers its owner allows. It is built for keepers the owner runs or pays: the engine is open to everyone, and calling it directly keeps 90% of a cycle's profit, which is more than a desk bounty. Read its address from <code>PERIPHERY.desk</code>.</p>
+
+          <h3 class="doc-h3">Quote With Ethers</h3>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">quote.mjs</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code><span class="c">// exact quote for one route (ethers v6). config.js and abi.js come from claudeus.app/js/</span>
+<span class="k">import</span> { ethers } <span class="k">from</span> <span class="s">'ethers'</span>;
+<span class="k">import</span> { ENGINE, USDG, UNIVERSE } <span class="k">from</span> <span class="s">'./config.js'</span>;
+<span class="k">import</span> { ENGINE_ABI } <span class="k">from</span> <span class="s">'./abi.js'</span>;
+
+<span class="k">const</span> provider = <span class="k">new</span> ethers.JsonRpcProvider(process.env.RPC_URL); <span class="c">// any Robinhood Chain node</span>
+<span class="k">const</span> engine = <span class="k">new</span> ethers.Contract(ENGINE.address, ENGINE_ABI, provider);
+
+<span class="c">// NVDA: buy in its USDG 0.05% pool, sell in its USDG 0.30% pool (try both directions)</span>
+<span class="k">const</span> nvda = UNIVERSE.find((s) =&gt; s.symbol === <span class="s">'NVDA'</span>);
+<span class="k">const</span> pool = (quote, fee) =&gt; nvda.pools.find((p) =&gt; p.quote === quote &amp;&amp; p.fee === fee).address;
+<span class="k">const</span> route = [pool(<span class="s">'USDG'</span>, 500), pool(<span class="s">'USDG'</span>, 3000)];
+
+<span class="k">const</span> amountIn = ethers.parseUnits(<span class="s">'1000'</span>, USDG.decimals);           <span class="c">// 1,000 USDG</span>
+<span class="k">const</span> [used, out] = <span class="k">await</span> engine.quote.staticCall(route, USDG.address, amountIn);
+<span class="k">const</span> profit = out - used;                                           <span class="c">// negative when it would lose</span>
+console.log(ethers.formatUnits(profit, USDG.decimals), <span class="s">'USDG'</span>);</code></pre></div></div>
+          </div>
+
+          <h3 class="doc-h3">Run The Cycle</h3>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">arb.mjs</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code><span class="c">// continues quote.mjs. The account needs ETH for gas and nothing else.</span>
+<span class="k">const</span> signer = <span class="k">new</span> ethers.Wallet(process.env.KEEPER_KEY, provider);
+<span class="k">const</span> feeBps = BigInt(<span class="k">await</span> engine.feeBps());                      <span class="c">// 1000 = 10% of profit</span>
+
+<span class="k">if</span> (profit &gt; 0n) {
+  <span class="k">const</span> mine = profit - (profit * feeBps) / 10000n;                  <span class="c">// what you would receive</span>
+  <span class="k">const</span> minProfit = mine / 2n;                                       <span class="c">// guard: revert below half of it</span>
+  <span class="k">const</span> deadline = Math.floor(Date.now() / 1000) + 120;
+  <span class="k">const</span> tx = <span class="k">await</span> engine.connect(signer).arb(route, USDG.address, amountIn, minProfit, signer.address, deadline);
+  <span class="k">const</span> receipt = <span class="k">await</span> tx.wait();
+  <span class="k">const</span> arb = receipt.logs.map((l) =&gt; engine.interface.parseLog(l)).find((e) =&gt; e?.name === <span class="s">'Arb'</span>);
+  console.log(<span class="s">'profit'</span>, arb.args.profit, <span class="s">'fee'</span>, arb.args.fee);
+}</code></pre></div></div>
+          </div>
+
+          <h3 class="doc-h3">Sizes In One Call, And Quoting Without A Deploy</h3>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">many.mjs</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code><span class="c">// three sizes of the same route in one eth_call</span>
+<span class="k">const</span> sizes = [<span class="s">'250'</span>, <span class="s">'1000'</span>, <span class="s">'5000'</span>].map((s) =&gt; ethers.parseUnits(s, USDG.decimals));
+<span class="k">const</span> [usedMany, outMany, ok] = <span class="k">await</span> engine.quoteMany.staticCall(
+  sizes.map(() =&gt; route), sizes.map(() =&gt; USDG.address), sizes);
+
+<span class="c">// without a deploy: put the compiled engine (ENGINE_RUNTIME in /js/engine-code.js) at ENGINE.previewAddress</span>
+<span class="k">const</span> iface = <span class="k">new</span> ethers.Interface(ENGINE_ABI);
+<span class="k">const</span> data = iface.encodeFunctionData(<span class="s">'quote'</span>, [route, USDG.address, amountIn]);
+<span class="k">const</span> raw = <span class="k">await</span> provider.send(<span class="s">'eth_call'</span>, [
+  { to: ENGINE.previewAddress, data }, <span class="s">'latest'</span>, { [ENGINE.previewAddress]: { code: ENGINE_RUNTIME } }]);
+<span class="k">const</span> [usedPreview, outPreview] = iface.decodeFunctionResult(<span class="s">'quote'</span>, raw);</code></pre></div></div>
+          </div>
+
+          <h3 class="doc-h3">The Keeper</h3>
+          <p>The engine ships with a keeper script, <code>tools/keeper.mjs</code>. It scans every stock the way the app does, prints the opportunities, and only sends when you ask it to. It reads the key from the <code>KEEPER_KEY</code> environment variable and never prints it.</p>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">keeper</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code>node tools/keeper.mjs                          <span class="c"># scan once, print opportunities, send nothing</span>
+node tools/keeper.mjs --symbols NVDA,SPY       <span class="c"># only these stocks</span>
+node tools/keeper.mjs --loop 15                <span class="c"># scan every 15 seconds until stopped</span>
+node tools/keeper.mjs --json                   <span class="c"># machine-readable output</span>
+KEEPER_KEY=&lt;key&gt; node tools/keeper.mjs --send  <span class="c"># run the best cycle if it clears --min-usd after gas</span>
+
+<span class="c"># --rpc URL      the node to read and send through (default: $RPC_URL, else the public node)</span>
+<span class="c"># --min-usd N    least net profit worth sending: your 90% minus gas (default 0.50)</span>
+<span class="c"># --guard P      minProfit = P% of what you would receive at the quote (default 50)</span>
+<span class="c"># --to ADDRESS   who receives the profit (default: the key's own address)</span>
+<span class="c"># --top N        rows to print (default 10)</span></code></pre></div></div>
+          </div>
+          <p>The engine is deployed, so the keeper can send; without a deployed engine it quotes in preview and <code>--send</code> refuses. Nodes on Robinhood Chain cap JSON-RPC batches at 5 requests and answer an occasional 429: batch reads through Multicall3 and retry quietly.</p>
+        </section>
+
+        <!-- 09 -->
+        <section class="doc-sec" id="security" aria-labelledby="security-h">
+          <div class="doc-sec__head"><span class="os-label">09</span><h2 class="doc-h2" id="security-h">Security</h2></div>
+          <p>The engine is one contract in Solidity 0.8.28 with no proxy and no upgrade path. What it must never do, and how that is enforced:</p>
+          <ul class="doc-list">
+            <li><strong>It holds nothing between transactions.</strong> Profit leaves in the same transaction it is made.</li>
+            <li><strong>Callbacks are authenticated.</strong> Before every swap the engine records the one pool it expects to hear from, in transient storage; any other caller reverts. The first pool's callback also checks the hash of the route.</li>
+            <li><strong>Only canonical pools.</strong> <code>factory.getPool(token0, token1, fee)</code> must return the pool itself.</li>
+            <li><strong>Only USDG, WETH and stock tokens.</strong> Tokens are recognised by runtime code hash, not by name.</li>
+            <li><strong>Profit or revert.</strong> A cycle that does not end with more than it borrowed reverts, and so does one that pays you less than <code>minProfit</code>.</li>
+            <li><strong>The fee is capped at 20%</strong> in the code, and <code>arb</code>, <code>quote</code> and <code>quoteMany</code> share a transient reentrancy lock.</li>
+          </ul>
+          <p>The tests behind each of these, the owner's exact powers and the known risks are on the <a href="/security">Security page</a>.</p>
+        </section>
+
+        <!-- 10 -->
+        <section class="doc-sec" id="faq" aria-labelledby="faq-h">
+          <div class="doc-sec__head"><span class="os-label">10</span><h2 class="doc-h2" id="faq-h">FAQ</h2></div>
+          <div class="doc-faq">
+            <div class="faq">
+              <details class="faq__item" open>
+                <summary class="faq__q"><span>Do I need any tokens to run a cycle?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>No. Only ETH on Robinhood Chain for gas. The engine borrows from the first pool inside the transaction and pays it back before the transaction ends.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>What if the gap closes before my transaction lands?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>It reverts. Nothing moves, and you pay the gas of a failed transaction.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>How much does Claudeus take?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>10% of the profit of a cycle, in the same transaction. Nothing of the size, and nothing on a loss.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>Can the fee go up?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>The owner can set it between 0 and 20%. The 20% ceiling is a constant in the contract; nobody can go above it.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>Do I approve anything?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>No. The engine never asks for an allowance and never holds your tokens.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>Why do quotes change every few seconds?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>Blocks come about every 0.1 seconds and every trade moves a pool. The app quotes again every <span data-cfg="refreshSec">6</span> seconds while the tab is open.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>Which stocks can I arb?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>Every Robinhood stock token with two or more live Uniswap v3 pools on Robinhood Chain: <span data-cfg="stocks">40</span> at the <span data-cfg="scanDate">Nov 21, 2026</span> scan.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>Why does a stock say In band?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>Its pools differ by less than the pool fees between them, so no cycle pays. It turns Open when the spread leaves its fee band.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>Is the engine audited?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>Not by a third party yet. It has unit, fuzz, invariant and fork tests, listed on the <a href="/security">Security page</a>.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary class="faq__q"><span>Is this investment advice?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+                <div class="faq__a"><p>No. Claudeus is software. Profit is never guaranteed and a failed cycle costs gas.</p></div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11 -->
+        <section class="doc-sec" id="glossary" aria-labelledby="glossary-h">
+          <div class="doc-sec__head"><span class="os-label">11</span><h2 class="doc-h2" id="glossary-h">Glossary</h2></div>
+          <dl class="doc-gloss">
+            <dt>bps</dt><dd>Basis points. 1 bp is 0.01%, 100 bps is 1%.</dd>
+            <dt>Cycle</dt><dd>One <code>arb</code> call: borrow from the first pool, run every hop, repay, split the profit.</dd>
+            <dt>Flash swap</dt><dd>A Uniswap v3 swap that pays out first and collects inside a callback, in the same transaction.</dd>
+            <dt>Route</dt><dd>The ordered pools of a cycle, 2 to 4 of them, starting and ending in the same token.</dd>
+            <dt>Hop</dt><dd>One swap in one pool.</dd>
+            <dt>Start token</dt><dd>USDG or WETH: what the cycle borrows, ends in and pays profit in.</dd>
+            <dt>USDG</dt><dd>Global Dollar, a dollar token with 6 decimals, the main quote token of stock pools on Robinhood Chain.</dd>
+            <dt>WETH</dt><dd>Wrapped ether, the other quote token.</dd>
+            <dt>Fee tier</dt><dd>A Uniswap v3 pool's swap fee: 0.01, 0.05, 0.30 or 1.00%, paid to its liquidity providers.</dd>
+            <dt>Spread</dt><dd>The widest price difference between a stock's live pools, in bps.</dd>
+            <dt>Fee band</dt><dd>The sum of pool fees on a route. A gap inside it does not pay.</dd>
+            <dt>Mid edge</dt><dd>What a tiny cycle would earn at current prices after pool fees: roughly spread minus fee band.</dd>
+            <dt>Profit</dt><dd>What a cycle ends with minus what the first pool took.</dd>
+            <dt>Protocol fee</dt><dd>10% of the profit, to the treasury, capped at 20% in the code.</dd>
+            <dt>minProfit</dt><dd>The least the caller accepts to receive after the fee. Below it the cycle reverts.</dd>
+            <dt>Canonical pool</dt><dd>A pool the Uniswap v3 factory itself returns for its two tokens and fee.</dd>
+            <dt>Stock code hash</dt><dd>The runtime code hash every Robinhood stock token shares; the engine uses it to recognise real stock tokens.</dd>
+            <dt>State override</dt><dd>An <code>eth_call</code> option that runs code at an address as if it were deployed there. The app quoted this way before the engine was deployed.</dd>
+            <dt>Keeper</dt><dd>A script that scans for gaps and runs cycles on its own.</dd>
+          </dl>
+        </section>
+
+      </article>
+    </div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

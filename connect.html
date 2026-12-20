@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Connect Your Claude</title>
+  <meta name="description" content="Add Claudeus to Claude, or any agent that speaks MCP: it reads the stock token market live, finds price gaps, quotes the engine and drafts cycles for you to sign. Read-only, no sign-in, no keys.">
+  <link rel="canonical" href="https://claudeus.app/connect">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Connect Your Claude">
+  <meta property="og:description" content="Add Claudeus to Claude, or any agent that speaks MCP: it reads the stock token market live, finds price gaps, quotes the engine and drafts cycles for you to sign. Read-only, no sign-in, no keys.">
+  <meta property="og:url" content="https://claudeus.app/connect">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Connect Your Claude">
+  <meta name="twitter:description" content="Add Claudeus to Claude, or any agent that speaks MCP: it reads the stock token market live, finds price gaps, quotes the engine and drafts cycles for you to sign. Read-only, no sign-in, no keys.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/docs.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/docs.js"></script>
+</head>
+<body data-page="connect" data-ground="pink">
+  <header data-shell="nav"></header>
+  <main id="main">
+
+    <div class="doc-top">
+      <header class="doc-head frame-corners">
+        <div class="doc-head__meta">
+          <span class="os-label">CLDS.CONNECT</span>
+          <span class="doc-head__date">Dec 18, 2026</span>
+        </div>
+        <h1 class="doc-title t-display">Connect Your Claude</h1>
+        <p class="doc-sub t-lead">Give Claude, or any agent that speaks MCP, a live line into Claudeus. It can read every stock token's pools, find the gaps, quote the engine and draft a cycle for you to sign. Read-only, no sign-in, and no keys, ever.</p>
+        <div class="doc-actions">
+          <a class="btn btn--lg" href="#url">Get The Server URL</a>
+          <a class="btn btn--lg btn--light" href="#tools">See The Tools</a>
+        </div>
+      </header>
+    </div>
+
+    <div class="sec-wrap">
+      <div class="sec-body prose">
+
+        <!-- 01 -->
+        <section class="doc-sec" id="url" aria-labelledby="url-h">
+          <div class="doc-sec__head"><span class="os-label">01</span><h2 class="doc-h2" id="url-h">The Server URL</h2></div>
+          <p>One address works everywhere. It is a remote MCP server over streamable HTTP, and it needs no account or sign-in because every tool only reads public chain data.</p>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">MCP server</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code>https://claudeus.app/api/mcp</code></pre></div></div>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="doc-sec" id="claude-app" aria-labelledby="claude-app-h">
+          <div class="doc-sec__head"><span class="os-label">02</span><h2 class="doc-h2" id="claude-app-h">Claude on the Web or Desktop</h2></div>
+          <ol>
+            <li>Open <strong>Settings</strong>, then <strong>Connectors</strong>.</li>
+            <li>Choose <strong>Add custom connector</strong>.</li>
+            <li>Name it <strong>Claudeus</strong>, paste the server URL above, and add it. Leave the advanced settings empty: there is nothing to sign in to.</li>
+            <li>In a chat, open the tools menu and switch Claudeus on, then ask away.</li>
+          </ol>
+          <p>If you do not see the option, your plan or your organization's settings may not allow custom connectors yet.</p>
+        </section>
+
+        <!-- 03 -->
+        <section class="doc-sec" id="claude-code" aria-labelledby="claude-code-h">
+          <div class="doc-sec__head"><span class="os-label">03</span><h2 class="doc-h2" id="claude-code-h">Claude Code</h2></div>
+          <p>One command in your terminal adds it for every session. Then run <code>/mcp</code> inside Claude Code to check that it connected.</p>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Terminal</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code>claude mcp add --transport http claudeus https://claudeus.app/api/mcp</code></pre></div></div>
+          </div>
+          <p>To share it with a project instead, put this in the project's <code>.mcp.json</code>:</p>
+          <div class="os-window os-window--dark code-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">.mcp.json</span><button class="code-win__copy" type="button" data-copy>Copy</button></div>
+            <div class="os-window__frame"><div class="os-window__body os-window__body--flush"><pre><code>{
+  "mcpServers": {
+    "claudeus": { "type": "http", "url": "https://claudeus.app/api/mcp" }
+  }
+}</code></pre></div></div>
+          </div>
+          <p>Any other agent that supports remote MCP servers over HTTP takes the same URL.</p>
+        </section>
+
+        <!-- 04 -->
+        <section class="doc-sec" id="tools" aria-labelledby="tools-h">
+          <div class="doc-sec__head"><span class="os-label">04</span><h2 class="doc-h2" id="tools-h">The Tools</h2></div>
+          <div class="os-window os-window--white table-win" data-reveal="pop-sm">
+            <div class="os-window__bar"><span class="os-window__title">Claudeus.MCP</span><span class="os-window__meta"><span class="chip chip--ok">READ-ONLY</span></span></div>
+            <div class="os-window__frame"><div class="os-window__body">
+              <div class="table-scroll"><table class="doc-table">
+                <tbody>
+                  <tr><td class="mono">market_overview</td><td>Every stock token, live: price, spread across its pools, depth, and its best route's edge after pool fees.</td></tr>
+                  <tr><td class="mono">stock_detail</td><td>One ticker in depth: each pool's fee tier, price and depth, and the routes between them.</td></tr>
+                  <tr><td class="mono">find_opportunities</td><td>Routes wider than their fees, each quoted by the live engine at its best size, with the caller's share and typical gas.</td></tr>
+                  <tr><td class="mono">quote_route</td><td>What one cycle on one route returns at a size you choose, straight from the engine.</td></tr>
+                  <tr><td class="mono">build_arb_transaction</td><td>An unsigned cycle for your own wallet to review and sign. It re-quotes first and refuses a cycle that does not pay.</td></tr>
+                  <tr><td class="mono">recent_cycles</td><td>The latest cycles the engine ran on chain.</td></tr>
+                  <tr><td class="mono">engine_info</td><td>Where the engine lives, the fee split, the verified source and the links.</td></tr>
+                </tbody>
+              </table></div>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="doc-sec" id="ask" aria-labelledby="ask-h">
+          <div class="doc-sec__head"><span class="os-label">05</span><h2 class="doc-h2" id="ask-h">Things to Ask</h2></div>
+          <ul>
+            <li>Which stock token has the widest gap between its pools right now?</li>
+            <li>Show me NVDA's pools and its best route.</li>
+            <li>Is any cycle paying after gas at the moment? Quote the best one at 500 dollars.</li>
+            <li>If that cycle pays, build it for my wallet so I can sign it myself.</li>
+            <li>Has the engine run any cycles today?</li>
+          </ul>
+        </section>
+
+        <!-- 06 -->
+        <section class="doc-sec" id="safety" aria-labelledby="safety-h">
+          <div class="doc-sec__head"><span class="os-label">06</span><h2 class="doc-h2" id="safety-h">Safe by Design</h2></div>
+          <ul>
+            <li><strong>Read-only.</strong> Every tool reads public chain data. Nothing is sent from the server.</li>
+            <li><strong>No keys.</strong> A built cycle is unsigned. Your wallet shows it to you before anything happens, and you decide.</li>
+            <li><strong>Never share a seed phrase or private key</strong> with any chat, agent or site. Claudeus never asks for one.</li>
+            <li><strong>Quotes move every block.</strong> A cycle whose gap closes reverts and costs only gas. This is market data, not financial advice.</li>
+            <li><strong>Independent.</strong> Claude is Anthropic's AI model. Claudeus is its own project, not affiliated with or endorsed by Anthropic.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

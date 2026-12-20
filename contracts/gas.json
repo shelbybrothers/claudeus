@@ -1,0 +1,82 @@
+{
+  "about": "Gas used by a successful Claudeus arb() on an anvil fork of Robinhood Chain (L2 execution gas, from the receipt). On the live chain the node adds a small L1 data component to eth_estimateGas; use estimateGas when the engine is live and these figures before it is. Written by contracts/script/fork-e2e.sh.",
+  "chainId": 4663,
+  "forkBlock": 66657028,
+  "measuredAt": "2026-09-19T00:37:24Z",
+  "byHops": {
+    "2": 357332,
+    "3": 499105,
+    "4": 511560
+  },
+  "deployGas": 1847907,
+  "runs": [
+    {
+      "name": "A  same-quote USDG",
+      "hops": 2,
+      "route": "NVDA/USDG 0.05% -> NVDA/USDG 0.30%",
+      "start": "USDG",
+      "amountIn": "3440733614",
+      "amountOut": "3455358963",
+      "profit": "14625349",
+      "fee": "1462534",
+      "profitUsd": 14.63,
+      "gasUsed": 329539,
+      "edgeBps": {
+        "beforePush": 46.8,
+        "afterPush": 121.4,
+        "afterArb": 35.1
+      }
+    },
+    {
+      "name": "B  same-quote WETH",
+      "hops": 2,
+      "route": "NVDA/WETH 0.05% -> NVDA/WETH 0.30%",
+      "start": "WETH",
+      "amountIn": "2081982912064832991",
+      "amountOut": "2085687420525916456",
+      "profit": "3704508461083465",
+      "fee": "370450846108346",
+      "profitUsd": 9.7,
+      "gasUsed": 357332,
+      "edgeBps": {
+        "beforePush": 19.6,
+        "afterPush": 71.7,
+        "afterArb": 35.1
+      }
+    },
+    {
+      "name": "C  cross-quote, 3 hops",
+      "hops": 3,
+      "route": "NVDA/USDG 0.05% -> NVDA/WETH 0.05% -> WETH/USDG 0.01%",
+      "start": "USDG",
+      "amountIn": "32851064730",
+      "amountOut": "32944749240",
+      "profit": "93684510",
+      "fee": "9368451",
+      "profitUsd": 93.68,
+      "gasUsed": 499105,
+      "edgeBps": {
+        "beforePush": 7.2,
+        "afterPush": 68.4,
+        "afterArb": 11
+      }
+    },
+    {
+      "name": "D  4 hops",
+      "hops": 4,
+      "route": "NVDA/USDG 0.05% -> NVDA/WETH 0.05% -> NVDA/WETH 0.30% -> NVDA/USDG 0.30%",
+      "start": "USDG",
+      "amountIn": "1564739666",
+      "amountOut": "1568363817",
+      "profit": "3624151",
+      "fee": "362415",
+      "profitUsd": 3.62,
+      "gasUsed": 511560,
+      "edgeBps": {
+        "beforePush": 6.2,
+        "afterPush": 117.3,
+        "afterArb": 70.3
+      }
+    }
+  ]
+}

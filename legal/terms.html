@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Terms Of Use</title>
+  <meta name="description" content="The terms for claudeus.app and the Claudeus app: non-custodial software, no investment advice, real risks, and no affiliation with Robinhood or Uniswap.">
+  <link rel="canonical" href="https://claudeus.app/legal/terms">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Terms Of Use">
+  <meta property="og:description" content="The terms for claudeus.app and the Claudeus app: non-custodial software, no investment advice, real risks, and no affiliation with Robinhood or Uniswap.">
+  <meta property="og:url" content="https://claudeus.app/legal/terms">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Terms Of Use">
+  <meta name="twitter:description" content="The terms for claudeus.app and the Claudeus app: non-custodial software, no investment advice, real risks, and no affiliation with Robinhood or Uniswap.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+</head>
+<body data-page="legal" data-ground="pink">
+  <header data-shell="nav"></header>
+  <main id="main" class="lg">
+    <div class="lg__col">
+      <header class="lg__head">
+        <p class="lg__org">Claudeus</p>
+        <h1 class="lg__title">Terms Of Use</h1>
+        <p class="lg__date">Last updated <time datetime="2026-09-20">Sep 20, 2026</time></p>
+      </header>
+
+      <div class="lg__body">
+        <p>Thanks for your interest in Claudeus. These terms cover the website at <a href="/">claudeus.app</a>, the app, the docs and every page on it (together, the <strong>"Site"</strong>). They are short on purpose. By using the Site you agree to them and to the <a href="/legal/privacy">Privacy Policy</a>. If you do not agree, do not use the Site.</p>
+        <p><strong>PLEASE READ THE FOLLOWING TERMS CAREFULLY.</strong></p>
+        <p class="lg__caps"><strong>The Site is software.</strong> It does not hold your funds, it does not give advice, and every transaction you sign with your own wallet is yours alone. Using smart contracts and stock tokens can lose you money, including all of the gas you spend.</p>
+
+        <h2>1. What Claudeus Is</h2>
+        <p>The Site shows data read from public Uniswap v3 pools on Robinhood Chain and helps you build transactions that call the Claudeus engine, a smart contract that runs flash arbitrage cycles between those pools. The Site is an interface. The engine is a contract on a public blockchain that anyone can call without the Site.</p>
+        <h3>(a) Non-Custodial</h3>
+        <p>We never hold, control or have access to your keys, your wallet or your tokens. Transactions are signed in your wallet and sent to the chain by your wallet. We cannot reverse, cancel or refund a transaction, and we cannot recover tokens sent to a wrong address.</p>
+        <h3>(b) No Accounts</h3>
+        <p>There is nothing to sign up for. Connecting a wallet only lets the page read your public address and ask your wallet to sign what you choose to sign.</p>
+
+        <h2>2. No Advice</h2>
+        <p>Nothing on the Site is investment, financial, legal or tax advice, a recommendation, or an offer or solicitation to buy or sell any security, token or other asset. Prices, spreads, quotes and every other figure on the Site are data, shown as they are read from the chain or from a dated snapshot, and may be wrong, late or incomplete. Decide for yourself, and ask a qualified professional where you need one.</p>
+
+        <h2>3. Not Affiliated</h2>
+        <p>Claudeus is independent. It is not affiliated with, endorsed by or sponsored by Robinhood Markets, Inc. or any of its affiliates, by Uniswap Labs or the Uniswap Foundation, or by any company whose stock a token tracks. Their names appear on the Site only to describe the chain, the tokens and the pools the software reads. Stock tokens are issued and governed by their issuer under its own terms; Claudeus does not issue, hold, redeem or back them, and whether you may hold or trade them depends on those terms and on the laws that apply to you.</p>
+
+        <h2>4. Eligibility</h2>
+        <p>You may use the Site only where doing so is lawful for you. You are responsible for knowing and following the laws, rules and restrictions that apply to you, including any rules about who may hold or trade stock tokens. Do not use the Site if you are a person, or in a place, subject to sanctions that would make your use unlawful.</p>
+
+        <h2>5. Risks</h2>
+        <p>By using the Site and the engine you accept these risks, among others:</p>
+        <ul>
+          <li><strong>Profit is not guaranteed.</strong> A quote is exact only for the pool state it was made against. Pools move every block, and another transaction, often a bot, can close a gap before yours lands.</li>
+          <li><strong>A failed cycle costs gas.</strong> A cycle that no longer ends in profit, or that pays less than the minimum you set, reverts. Nothing is lost except the gas of the failed transaction, but that gas is lost.</li>
+          <li><strong>Smart contract risk.</strong> The engine is covered by the tests described on the <a href="/security">Security</a> page, but software can have bugs, and tests cannot prove their absence.</li>
+          <li><strong>Chain, node and data risk.</strong> Robinhood Chain, its public node, our read proxy or your wallet can be slow, down or wrong. Data on the Site can be stale.</li>
+          <li><strong>Token risk.</strong> Stock tokens and the tokens they trade against can be paused, restricted or changed by their issuers. A paused token makes swaps through it fail.</li>
+          <li><strong>Owner powers.</strong> The engine's owner can pause new cycles (quotes keep working), change the protocol fee up to the 20% cap written into the contract, change the treasury address, allow a new stock token code, and return tokens sent to the engine by mistake. The engine holds nothing between transactions, so there are no user funds in it for anyone to take.</li>
+          <li><strong>Tax.</strong> Profits, fees and gas may have tax consequences for you. They are your responsibility.</li>
+        </ul>
+
+        <h2>6. Fees</h2>
+        <p>The engine sends a share of the profit of each successful cycle to the protocol treasury, set by the contract: today <span data-fact="feePct">10%</span>, never more than <span data-fact="maxFeePct">20%</span>. The rest of the profit goes to the address you choose. Nothing is charged on a cycle that reverts, and nothing is charged on the size of a cycle. Gas is paid to the network, not to us. The app shows the fee before you sign.</p>
+
+        <h2>7. $CLAUDEUS</h2>
+        <p>The $CLAUDEUS coin has not launched. When it does, the Site will show its contract address in the Copy CA button in the top bar, and that will be the only address that is ours; any other address presented as the $CLAUDEUS contract is not. Nothing on the Site is an offer of the coin or a promise about its price, value or use.</p>
+
+        <h2>8. Your Conduct</h2>
+        <p>Do not use the Site to break the law, to harm others, or to attack, overload or disrupt the Site, its read proxy or the chain. Do not misrepresent yourself as Claudeus. We may limit or block access to the Site to protect it.</p>
+
+        <h2>9. Linked Sites</h2>
+        <p>The Site links to sites we do not run, such as the block explorer and X. We are not responsible for their content or their terms.</p>
+
+        <h2>10. Disclaimer Of Warranties</h2>
+        <p class="lg__caps">The Site and the engine are provided "as is" and "as available", without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, accuracy and non-infringement. We do not warrant that the Site or the engine will be available, error-free or secure, or that any quote, spread or other data is correct.</p>
+
+        <h2>11. Limitation Of Liability</h2>
+        <p class="lg__caps">To the fullest extent allowed by law, Claudeus and the people who build it are not liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of profits, tokens, data or gas, arising from your use of or inability to use the Site or the engine, even if told such loss was possible.</p>
+
+        <h2>12. Changes</h2>
+        <p>We may update these terms. When we do, the date at the top of this page changes. Using the Site after a change means you accept the new terms.</p>
+
+        <h2>13. Contact</h2>
+        <p>Questions about these terms: send a direct message to <a href="/" data-xlink target="_blank" rel="noopener noreferrer">us on X</a>. We have no email address, no Discord and no other channel, so anyone contacting you in our name elsewhere is not us.</p>
+      </div>
+    </div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

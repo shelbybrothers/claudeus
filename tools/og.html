@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Claudeus · og card</title>
+  <!-- tools/og.html: the 1200 x 630 social card. Render with `node tools/og.mjs` (writes og.png). -->
+  <style>
+    @font-face { font-family: 'LisaTerminal Paper 2X3Y Medium'; src: url('/fonts/lisaterminal-paper-2x3y-medium.woff2') format('woff2'); font-weight: 500; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body { position: relative; background: radial-gradient(70% 60% at 62% 55%, rgba(243, 128, 32, 0.22), transparent 70%), #0c0a09; color: #f3ece2; font-family: 'JetBrains Mono', monospace; }
+    body::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.18) 3px, transparent 4px); }
+    .frame { position: absolute; inset: 26px; border: 1px solid rgba(243, 236, 226, 0.14); }
+    .hud { position: absolute; left: 44px; right: 44px; top: 40px; display: flex; justify-content: space-between; font-size: 14px; letter-spacing: 0.08em; color: rgba(243, 236, 226, 0.4); }
+    .hud b { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #ff5a1f; box-shadow: 0 0 10px #ff5a1f; font-weight: 400; }
+    .title { position: absolute; left: 70px; top: 150px; font: 500 150px/0.9 'LisaTerminal Paper 2X3Y Medium', monospace; letter-spacing: 0.02em; color: #ffe4c8; text-shadow: 0 0 8px rgba(255, 140, 50, 0.6), 0 0 34px rgba(243, 128, 32, 0.35); }
+    .sub { position: absolute; left: 74px; top: 318px; font-size: 38px; color: #f3ece2; }
+    .sub i { display: inline-block; width: 22px; height: 38px; margin-left: 6px; vertical-align: -6px; background: rgba(243, 236, 226, 0.75); }
+    .tag { position: absolute; left: 74px; top: 400px; font-size: 22px; color: #ff9a3d; text-shadow: 0 0 10px rgba(243, 128, 32, 0.5); }
+    .tag2 { position: absolute; left: 74px; top: 440px; font-size: 20px; color: rgba(243, 236, 226, 0.7); }
+    .mark { position: absolute; right: 86px; top: 186px; width: 300px; filter: drop-shadow(0 0 30px rgba(243, 128, 32, 0.55)); image-rendering: pixelated; }
+    .ribbon { position: absolute; left: -20px; right: -20px; bottom: 34px; padding: 12px 0 10px; background: #f38020; color: #141413; transform: rotate(-1.6deg); font: 500 30px/1 'LisaTerminal Paper 2X3Y Medium', monospace; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; text-indent: 60px; }
+    .url { position: absolute; right: 44px; top: 40px; }
+  </style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="hud"><span><b></b>REC · TTY1 · ROBINHOOD CHAIN</span><span>claudeus.app</span></div>
+  <h1 class="title">$CLAUDEUS</h1>
+  <p class="sub">Every stock, one price.<i></i></p>
+  <p class="tag">The flash arbitrage engine for stock tokens.</p>
+  <p class="tag2">Zero capital. One transaction. Profit or revert.</p>
+  <img class="mark" src="/img/brand/mark-color.svg" width="320" height="288" alt="">
+  <div class="ribbon">Flash not funded &nbsp;+&nbsp; Profit or revert &nbsp;+&nbsp; Zero capital &nbsp;+&nbsp; One transaction &nbsp;+&nbsp; Robinhood Chain</div>
+</body>
+</html>

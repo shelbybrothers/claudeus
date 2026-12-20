@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Oracle</title>
+  <meta name="description" content="One consensus price for every Robinhood stock token, read live from all of its Uniswap v3 pools, with a 30 minute TWAP, dispersion and depth.">
+  <link rel="canonical" href="https://claudeus.app/oracle">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Oracle">
+  <meta property="og:description" content="One consensus price for every Robinhood stock token, read live from all of its Uniswap v3 pools, with a 30 minute TWAP, dispersion and depth.">
+  <meta property="og:url" content="https://claudeus.app/oracle">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Oracle">
+  <meta name="twitter:description" content="One consensus price for every Robinhood stock token, read live from all of its Uniswap v3 pools, with a 30 minute TWAP, dispersion and depth.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/oracle.js"></script>
+</head>
+<body data-page="oracle" data-ground="pink">
+  <header data-shell="nav"></header>
+  <main id="main" class="app-page or-page">
+
+    <header class="ts-section">
+      <div class="or-head frame-corners">
+        <div class="or-kicker">
+          <span class="os-label">CLDS.ORACLE</span>
+          <span>Read only · no wallet needed · refreshes every <span data-or="every">6</span> seconds</span>
+        </div>
+        <h1 class="or-title">The Price Oracle For Robinhood Stock Tokens.</h1>
+        <p class="or-lead">Every stock token on Robinhood Chain trades in several Uniswap v3 pools at once, against USDG and against WETH, at different fee tiers. This page reads all of them in one call and gives each stock one consensus price: the mid of its live pools, weighted by depth. Next to it: a 30 minute TWAP of the deepest pool, how far apart the pools sit, and how deep they are. Any contract or script can read the same pools.</p>
+      </div>
+    </header>
+
+    <section class="ts-section" aria-label="Oracle">
+      <div class="app-field dot-grid dot-grid--framed ts-container or-field">
+        <span class="os-label app-field__label" aria-hidden="true">CLDS.OS1</span>
+        <div class="app-field__art" aria-hidden="true">
+          <img class="app-blob app-blob--a" src="/img/ts/dither-blob-3.png" width="4096" height="4096" alt="">
+          <img class="app-blob app-blob--b" src="/img/ts/dither-blob-4.png" width="4096" height="4096" alt="">
+        </div>
+
+        <div class="or-stats" data-or="stats">
+          <div class="os-window os-window--pink os-window--bare or-stat">
+            <div class="os-window__bar"><span class="os-window__title">Stocks</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><span class="or-stat__v live is-loading" data-stat="stocks">reading</span><span class="or-stat__s">with two or more pools</span></div></div>
+          </div>
+          <div class="os-window or-stat">
+            <div class="os-window__bar"><span class="os-window__title">Pools</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><span class="or-stat__v live is-loading" data-stat="pools">reading</span><span class="or-stat__s" data-stat="pools-s">live of all tracked</span></div></div>
+          </div>
+          <div class="os-window or-stat">
+            <div class="os-window__bar"><span class="os-window__title">Median.Gap</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><span class="or-stat__v live is-loading" data-stat="median">reading</span><span class="or-stat__s">dispersion across stocks</span></div></div>
+          </div>
+          <div class="os-window or-stat">
+            <div class="os-window__bar"><span class="os-window__title">Widest</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><span class="or-stat__v live is-loading" data-stat="widest">reading</span><span class="or-stat__s" data-stat="widest-s">largest dispersion</span></div></div>
+          </div>
+          <div class="os-window or-stat">
+            <div class="os-window__bar"><span class="os-window__title">ETH</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><span class="or-stat__v live is-loading" data-stat="eth">reading</span><span class="or-stat__s">WETH/USDG 0.01% pool</span></div></div>
+          </div>
+          <div class="os-window os-window--dark or-stat">
+            <div class="os-window__bar"><span class="os-window__title">Block</span></div>
+            <div class="os-window__frame"><div class="os-window__body"><span class="or-stat__v live is-loading" data-stat="block">reading</span><span class="or-stat__s or-stat__s--dark" data-stat="block-s">Robinhood Chain</span></div></div>
+          </div>
+        </div>
+
+        <!-- 01 consensus -->
+        <div class="or-sec">
+          <div class="or-sec__head">
+            <h2 class="or-h2"><span class="or-num">01</span>Consensus Prices</h2>
+            <span class="or-asof" data-or="asof">reading</span>
+          </div>
+          <div class="os-window os-window--white">
+            <div class="os-window__bar"><span class="os-window__title">Oracle.Table</span><span class="os-window__meta" data-or="table-meta">40 stocks</span></div>
+            <div class="os-window__frame">
+              <div class="os-window__body os-window__body--flush otable-wrap">
+                <table class="otable">
+                  <caption class="sr-only">Consensus price, 30 minute TWAP of the deepest pool, dispersion, depth and pool count for every stock token</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sort="symbol" aria-sort="none"><button type="button">Stock</button></th>
+                      <th scope="col" class="n" data-sort="price" aria-sort="none"><button type="button" aria-label="Consensus"><span class="th-lg">Consensus</span><span class="th-sm" aria-hidden="true">Mid</span></button></th>
+                      <th scope="col" class="n c-twap" data-sort="twap" aria-sort="none"><button type="button">TWAP 30m</button></th>
+                      <th scope="col" class="n c-twapdev" data-sort="twapdev" aria-sort="none"><button type="button">TWAP vs mid</button></th>
+                      <th scope="col" class="n" data-sort="disp" aria-sort="descending"><button type="button" aria-label="Dispersion"><span class="th-lg">Dispersion</span><span class="th-sm" aria-hidden="true">Disp</span></button></th>
+                      <th scope="col" class="n c-depth" data-sort="depth" aria-sort="none"><button type="button">Depth</button></th>
+                      <th scope="col" class="n c-pools" data-sort="pools" aria-sort="none"><button type="button">Pools</button></th>
+                      <th scope="col" class="c-tag" data-sort="status" aria-sort="none"><button type="button">Status</button></th>
+                    </tr>
+                  </thead>
+                  <tbody data-or="body">
+                    <tr><td colspan="8"><span class="live is-loading">Reading every pool in one call</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <p class="or-note">Consensus is the depth-weighted mid of a stock's live pools (both sides above $200). TWAP is the 30 minute time-weighted price of its deepest pool, from the pool's own oracle; when that pool cannot look back 30 minutes the column says how far it could, or <b>spot</b>. Dispersion is the highest pool price over the lowest, minus one, in basis points. <b>Open</b> means at least one route clears its pool fees at mid.</p>
+        </div>
+
+        <!-- 02 heat -->
+        <div class="or-sec">
+          <div class="or-sec__head">
+            <h2 class="or-h2"><span class="or-num">02</span>Pools Vs Consensus</h2>
+            <span class="or-asof">each cell: pool price minus the stock's consensus, in bps</span>
+          </div>
+          <div class="os-window os-window--white">
+            <div class="os-window__bar"><span class="os-window__title">Heat.Table</span><span class="os-window__meta" data-or="heat-meta">pools</span></div>
+            <div class="os-window__frame">
+              <div class="os-window__body os-window__body--flush heat-wrap">
+                <table class="heat">
+                  <caption class="sr-only">Deviation of every pool from its stock's consensus price in basis points</caption>
+                  <thead data-or="heat-head"><tr><th scope="col">Stock</th></tr></thead>
+                  <tbody data-or="heat-body"><tr><td><span class="live is-loading">reading</span></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="heat-legend" aria-hidden="true">
+            <span><i class="l-n4"></i>100+ below</span><span><i class="l-n2"></i>20 to 50 below</span><span><i class="l-0"></i>within 5</span>
+            <span><i class="l-p2"></i>20 to 50 above</span><span><i class="l-p4"></i>100+ above</span><span><i class="l-thin"></i>thin pool, not in the mid</span>
+          </div>
+        </div>
+
+        <!-- 03 how to read it -->
+        <div class="or-sec">
+          <div class="or-sec__head">
+            <h2 class="or-h2"><span class="or-num">03</span>How To Read It</h2>
+          </div>
+          <div class="or-cards">
+            <div class="os-window or-card">
+              <div class="os-window__bar"><span class="os-window__title">Consensus</span></div>
+              <div class="os-window__frame"><div class="os-window__body">
+                <h3>One number per stock</h3>
+                <p>Each live pool votes with its depth: the smaller of its two sides in dollars. A deep USDG pool moves the consensus; a thin 1% WETH pool barely does. WETH pools are priced in dollars through the WETH/USDG 0.01% pool.</p>
+              </div></div>
+            </div>
+            <div class="os-window or-card">
+              <div class="os-window__bar"><span class="os-window__title">TWAP</span></div>
+              <div class="os-window__frame"><div class="os-window__body">
+                <h3>Harder to push</h3>
+                <p>The TWAP averages the deepest pool's tick over 30 minutes, so one large swap barely moves it. When the TWAP and the consensus disagree, a pool was pushed recently. That is usually the moment a cycle pays.</p>
+              </div></div>
+            </div>
+            <div class="os-window or-card">
+              <div class="os-window__bar"><span class="os-window__title">Dispersion</span></div>
+              <div class="os-window__frame"><div class="os-window__body">
+                <h3>Gap is not profit</h3>
+                <p>A wide dispersion is a signal, not a trade. A route has to clear the fee of every pool it touches, and thin pools lose the edge to price impact. The app quotes the exact cycle before anyone signs.</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 read it yourself -->
+        <div class="or-sec">
+          <div class="or-sec__head">
+            <h2 class="or-h2"><span class="or-num">04</span>Read It Yourself</h2>
+          </div>
+          <div class="os-window os-window--dark or-code">
+            <div class="os-window__bar"><span class="os-window__title">Read.Pools</span><span class="os-window__meta">no key, no fee</span></div>
+            <div class="os-window__frame">
+              <div class="os-window__body os-window__body--flush">
+<pre><code><span class="c">// every Uniswap v3 pool answers these views; batch them through Multicall3</span>
+<span class="k">function</span> slot0()           returns (uint160 sqrtPriceX96, int24 tick, ...)   <span class="c">// spot price</span>
+<span class="k">function</span> liquidity()       returns (uint128)                                <span class="c">// in-range liquidity</span>
+<span class="k">function</span> observe(uint32[]) returns (int56[] tickCumulatives, ...)           <span class="c">// TWAP: observe([1800, 0])</span>
+<span class="k">function</span> balanceOf(pool)   returns (uint256)                                <span class="c">// on each token: the depth</span>
+
+<span class="c">// the same read this page runs, from the site's own module</span>
+<span class="k">import</span> { readUniverse, twapsUsd } <span class="k">from</span> '/js/chain.js';
+<span class="k">const</span> u = <span class="k">await</span> readUniverse();              <span class="c">// 40 stocks, every pool, one eth_call</span>
+<span class="k">const</span> t = <span class="k">await</span> twapsUsd(u.stocks, 1800);   <span class="c">// deepest pool per stock, one eth_call</span></code></pre>
+              </div>
+            </div>
+          </div>
+          <p class="or-note">Prices here are what the pools say, not a feed with an owner. They move when someone trades. When the chain cannot be read, the page shows the last scan with its date.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ts-section app-foot">
+      <div class="ts-container app-foot__inner frame-corners">
+        <p class="app-foot__text">When a pool drifts from the consensus, a flash cycle closes the gap and pays whoever runs it. No capital, one transaction. <a class="t-link" href="/app">Launch App</a></p>
+      </div>
+    </section>
+    <div class="ascii-sep"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

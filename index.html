@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Every Stock, One Price</title>
+  <meta name="description" content="Flash arbitrage for Robinhood stock tokens on Robinhood Chain: one transaction, no capital, profit or revert, and every stock back to one price.">
+  <link rel="canonical" href="https://claudeus.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Every Stock, One Price">
+  <meta property="og:description" content="Flash arbitrage for Robinhood stock tokens on Robinhood Chain: one transaction, no capital, profit or revert, and every stock back to one price.">
+  <meta property="og:url" content="https://claudeus.app/">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Every Stock, One Price">
+  <meta name="twitter:description" content="Flash arbitrage for Robinhood stock tokens on Robinhood Chain: one transaction, no capital, profit or revert, and every stock back to one price.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body data-page="home" data-rail>
+  <header data-shell="nav"></header>
+  <main id="main">
+
+    <!-- ============================================================ CRT hero: pixel title, mascot, ascii market, live line, CA -->
+    <section class="crt h-crt" aria-labelledby="h-hero-title">
+      <canvas class="h-crt__sky" id="crt-sky" aria-hidden="true"></canvas>
+      <div class="h-crt__frame">
+        <div class="h-crt__hud" aria-hidden="true">
+          <span><span class="h-crt__rec">REC</span> &middot; TTY1 &middot; ROBINHOOD CHAIN</span>
+          <span id="crt-clock">00:00:00</span>
+        </div>
+        <h1 class="crt-title h-crt__title" id="h-hero-title"><span class="sr-only">Claudeus: every stock, one price. </span><span aria-hidden="true">$CLAUDEUS</span></h1>
+        <p class="h-crt__sub" aria-hidden="true"><span id="crt-type">Every stock, one price.</span><span class="h-crt__block"></span></p>
+
+        <button class="h-crt__mascot" id="crt-mascot" type="button" aria-label="Claudeus, the helmet. Tap to salute."></button>
+
+        <div class="h-crt__copy">
+          <p class="h-crt__tag">The flash arbitrage engine for stock tokens.</p>
+          <p class="h-crt__tag2">Zero capital. One transaction. Profit or revert.</p>
+        </div>
+
+        <div class="h-crt__ctas">
+          <a class="tbtn tbtn--hero" href="/app"><span class="tbtn__caret">&gt;</span> scan the market<span class="h-crt__count" aria-label="stocks tracked"><span data-live="stocks">40</span></span></a>
+          <a class="tbtn tbtn--hero tbtn--claude" href="/connect"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 1h2v4h2V1h2v4h2v3a5 5 0 0 1-4 4.9V15H7v-2.1A5 5 0 0 1 3 8V5h2z"/></svg>Connect Your Claude</a>
+          <div class="h-ca" data-ca-box>
+            <p class="h-ca__label">Contract address</p>
+            <p class="h-ca__value" data-ca-value>CA posts here at launch</p>
+            <button class="h-ca__copy" type="button" data-ca-copy aria-label="Copy the $CLAUDEUS contract address" disabled>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 1h9v11H5zM6.4 2.4v8.2h6.2V2.4zM2 4h1.4v9.6H11V15H2z"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="h-crt__live" aria-live="off"><span class="h-crt__dot" aria-hidden="true"></span><span id="crt-live">reading pools ...</span></p>
+      </div>
+      <a class="h-crt__next" href="#ant"><span class="t-amber">[ $ANT ]</span> anthropic stock token in the scanner &#8595;</a>
+    </section>
+
+    <!-- ============================================================ tilted ribbon -->
+    <div class="ribbon-clip"><div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track" id="ribbon-track">
+        <span class="ribbon__item">Every Stock One Price</span>
+        <span class="ribbon__item">Flash Not Funded</span>
+        <span class="ribbon__item">Profit Or Revert</span>
+        <span class="ribbon__item">Zero Capital</span>
+        <span class="ribbon__item">One Transaction</span>
+        <span class="ribbon__item">$CLAUDEUS</span>
+        <span class="ribbon__item">Robinhood Chain</span>
+      </div>
+    </div></div>
+
+    <!-- ============================================================ ticker tape: every stock in the universe, with its logo -->
+    <section class="crt h-tape" aria-label="Every stock token in the scanner">
+      <div class="h-tape__track" id="tape" data-tape></div>
+    </section>
+
+    <!-- ============================================================ $ANT -->
+    <section class="crt h-ant2" id="ant" aria-labelledby="h-ant-title">
+      <div class="h-wrap h-ant2__grid">
+        <div class="h-ant2__main">
+          <p class="h-label"><span class="t-amber">[ news ]</span> <time datetime="2026-11-21">nov 21, 2026</time></p>
+          <h2 class="crt-title h-ant2__title" id="h-ant-title">$ANT <em>/</em> One Price</h2>
+          <p class="h-ant2__lead">Anthropic began trading on Nasdaq on Nov 19, 2026 under the ticker <span class="t-phosphor">ANT</span>. The same day Robinhood put an ANT stock token on Robinhood Chain. It trades in several Uniswap v3 pools, so it drifts like every other stock token, and the engine can close its gaps.</p>
+          <div class="h-ant2__stats">
+            <div><p class="h-ant2__k">IPO price, per share</p><p class="h-ant2__v">$83</p></div>
+            <div><p class="h-ant2__k">Raised at listing</p><p class="h-ant2__v h-ant2__v--hot">$81.3B</p></div>
+          </div>
+          <p class="h-ant2__note">Listing figures as reported by CNBC on Nov 18 and 19, 2026. The token is a tokenized debt security issued by Robinhood Assets (Jersey) Limited: it tracks the share, it is not the share. Nothing here is investment advice.</p>
+          <div class="h-ant2__links">
+            <a class="tbtn tbtn--solid" href="/app?stock=ANT"><span>&gt;</span> scan ANT</a>
+            <a class="tbtn" href="/notes/anthropic-ant">read the note &#8599;</a>
+          </div>
+        </div>
+        <div class="term h-ant2__panel" id="ant-panel">
+          <div class="term__bar"><span>ANT stock token &middot; USD &middot; on chain</span><span class="t-dim" data-ant="src">reading</span></div>
+          <div class="h-antq">
+            <img class="h-antq__logo" src="/img/stocks/ANT.png" width="96" height="96" alt="ANT stock token logo">
+            <div class="h-antq__name"><p>ANT</p><p class="t-dim">Anthropic, Robinhood stock token</p></div>
+            <div class="h-antq__px"><p data-ant="price">...</p><p class="t-dim" data-ant="pools">pools ...</p></div>
+          </div>
+          <dl class="h-antq__rows">
+            <div><dt>spread between its pools</dt><dd data-ant="spread">...</dd></div>
+            <div><dt>best route</dt><dd data-ant="route">...</dd></div>
+            <div><dt>edge after pool fees</dt><dd data-ant="edge">...</dd></div>
+            <div><dt>depth, all pools</dt><dd data-ant="depth">...</dd></div>
+          </dl>
+          <p class="h-antq__foot"><span data-ant="foot">depth-weighted mid across its pools</span><a href="/oracle">oracle &#8599;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-pink">
+
+      <!-- ============================================================ the pink OS field: market-structure lineage -->
+      <section class="h-os" aria-label="Market structure, from order books to one price">
+        <div class="h-field dot-grid" id="os-field">
+          <div class="os-window os-window--pink h-win h-win--tool h-clock" data-drag data-reveal="pop" data-reveal-delay="200">
+            <div class="os-window__bar"><span class="os-window__title">Clock Tool 1.1</span></div>
+            <div class="os-window__frame"><div class="os-window__body h-clock__body" id="os-clock">
+              <p data-clock="date">Saturday, Sep 19, 2026</p>
+              <p data-clock="time" class="h-clock__time">00:00:00</p>
+            </div></div>
+          </div>
+
+          <img class="h-blob h-blob--1" src="/img/ts/dither-blob-1.png" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+          <img class="h-blob h-blob--2" src="/img/ts/dither-blob-2.png" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+          <img class="h-blob h-blob--3" src="/img/ts/dither-blob-3.png" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+          <img class="h-blob h-blob--4" src="/img/ts/dither-blob-4.png" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+
+          <div class="os-window os-window--pink h-win h-win--tool h-glider" data-drag data-reveal="pop" data-reveal-delay="300">
+            <div class="os-window__bar"><span class="os-window__title">Glider 1.1</span></div>
+            <div class="os-window__frame"><div class="os-window__body h-glider__body">
+              <svg class="h-gol" viewBox="0 0 51 51" width="50" height="50" aria-hidden="true">
+                <g transform="translate(33.333 33.334)"><ellipse class="gol-a" transform="translate(2.667 1.667)" cx="6.25" cy="6.25" rx="6.25" ry="6.25" fill="#1E1E1E"/><rect width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g transform="translate(2 2.001)"><ellipse class="gol-a" transform="translate(34 17)" cx="6.25" cy="6.25" rx="6.25" ry="6.25" fill="#1E1E1E"/><ellipse class="gol-b" transform="translate(0 17)" cx="6.25" cy="6.25" rx="6.25" ry="6.25" fill="#1E1E1E"/><rect transform="translate(31.333 14.665)" width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g transform="translate(33.333)"><rect width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g transform="translate(16.667 19.001)"><ellipse class="gol-a" transform="translate(2.083 16)" cx="6.25" cy="6.25" rx="6.25" ry="6.25" fill="#1E1E1E"/><ellipse class="gol-c" transform="translate(2.083)" cx="6.25" cy="6.25" rx="6.25" ry="6.25" fill="#1E1E1E"/><rect transform="translate(0 14.333)" width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g transform="translate(16.667 16.666)"><rect width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g transform="translate(16.667)"><ellipse class="gol-d" transform="translate(2.083 2.001)" cx="6.25" cy="6.25" rx="6.25" ry="6.25" fill="#1E1E1E"/><rect width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g transform="translate(0 33.334)"><ellipse class="gol-d" transform="translate(2 1.667)" cx="6.25" cy="6.25" rx="6.25" ry="6.25" fill="#1E1E1E"/><rect width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g transform="translate(0 16.666)"><rect width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+                <g><rect width="16.667" height="16.667" fill="none" stroke="#1E1E1E"/></g>
+              </svg>
+              <p>Game of Life</p>
+            </div></div>
+          </div>
+
+          <div class="os-window h-win h-win--lm" data-drag data-reveal="pop" data-reveal-delay="0">
+            <div class="os-window__bar"><span class="os-window__title">OTC</span></div>
+            <div class="os-window__frame"><div class="os-window__body h-lineage">
+              <span class="h-chip36">OTC</span>
+              <p>order books</p>
+              <p>&lt;slow and private&gt;</p>
+              <div class="h-tags"><span class="h-tag">brokers</span></div>
+            </div></div>
+          </div>
+
+          <div class="os-window h-win h-win--llm" data-drag data-reveal="pop" data-reveal-delay="80">
+            <div class="os-window__bar"><span class="os-window__title">AMM</span></div>
+            <div class="os-window__frame"><div class="os-window__body h-lineage">
+              <span class="h-chip36">AMM</span>
+              <p>constant product</p>
+              <div class="h-tags"><span class="h-tag">v2</span><span class="h-tag">x*y=k</span></div>
+            </div></div>
+          </div>
+
+          <div class="os-window h-win h-win--rlhf" data-drag data-reveal="pop" data-reveal-delay="160">
+            <div class="os-window__bar"><span class="os-window__title">CLMM</span></div>
+            <div class="os-window__frame"><div class="os-window__body h-lineage">
+              <span class="h-chip36">CLMM</span>
+              <p>concentrated pools</p>
+              <div class="h-tags h-tags--wrap"><span class="h-tag">uniswap v3</span><span class="h-tag">robinhood chain</span><span class="h-tag">usdg</span><span class="h-tag">weth</span><span class="h-tag">4 fee tiers</span></div>
+            </div></div>
+          </div>
+
+          <div class="os-window h-win h-win--claudeus" data-drag data-reveal="pop" data-reveal-delay="240">
+            <div class="os-window__bar h-claudeus__bar"><span class="os-window__title">CLAUDEUS</span></div>
+            <div class="os-window__frame">
+              <div class="h-claudeus__top">
+                <div class="h-claudeus__logo">
+                  <canvas class="h-dither" id="os-dither" width="96" height="96" aria-hidden="true"></canvas>
+                  <span class="h-claudeus__tag">Claudeus</span>
+                </div>
+                <div class="h-claudeus__title h-lineage">
+                  <span class="h-chip36">CLAUDEUS</span>
+                  <p>flash arbitrage</p>
+                  <p>for one price per stock</p>
+                </div>
+              </div>
+              <div class="h-claudeus__table">
+                <div class="h-fit h-fit--speed"><div class="h-stage h-speed" data-fit="589" id="os-spread" role="table" aria-label="Widest live spreads between a stock's own pools">
+                  <p class="h-speed__wait" data-live-wait>reading pools ...</p>
+                </div></div>
+                <div class="h-claudeus__strip" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="os-window h-win h-win--rlvr" data-drag data-reveal="pop" data-reveal-delay="320">
+            <div class="os-window__bar"><span class="os-window__title">BOTS</span></div>
+            <div class="os-window__frame"><div class="os-window__body h-lineage">
+              <span class="h-chip36">BOTS</span>
+              <p>private searchers</p>
+              <div class="h-tags h-tags--tall"><span class="h-tag">funded</span><span class="h-tag">closed</span></div>
+            </div></div>
+          </div>
+
+          <div class="os-window os-window--pink h-win h-win--tool h-version" data-drag data-reveal="pop" data-reveal-delay="400">
+            <div class="os-window__bar"><span class="os-window__title">Claudeus</span></div>
+            <div class="os-window__frame"><div class="os-window__body h-version__body">
+              <svg class="h-version__mark" viewBox="0 0 21 32" width="21" height="32" aria-hidden="true"><g fill="none" stroke="#1E1E1E" stroke-width="1.4"><circle cx="10.5" cy="16" r="6.2"/><ellipse cx="10.5" cy="16" rx="10" ry="3.4" transform="rotate(-24 10.5 16)"/></g></svg>
+              <p>Version 0.01<br>©2026. All rights reserved.<br>Made on Robinhood Chain.</p>
+            </div></div>
+          </div>
+
+          <span class="os-label h-field__label">CLDS.OS1</span>
+        </div>
+      </section>
+
+      <!-- ============================================================ the other side -->
+      <section class="h-sec h-took">
+        <div class="h-box frame-corners h-box--display">
+          <h2 class="t-display h-took__title">We Took The Opposite Side Of Stock Arbitrage</h2>
+        </div>
+        <div class="h-text">
+          <div class="h-text__bento">
+            <div class="h-text__row h-text__row--wide">
+              <div class="h-cell h-cell--wide">
+                <p class="h-cell__label">Not One Price</p>
+                <p class="h-cell__lead">A Robinhood stock token trades in several Uniswap v3 pools at the same time, against USDG and against WETH, at four fee tiers. Each pool moves only when someone trades in it, so the same share carries a different price in every pool. Today those gaps are closed by a few private, funded bots, or not at all, and whoever trades in the wrong pool pays.</p>
+              </div>
+              <div class="h-cell h-cell--wide">
+                <p class="h-cell__label">A Public Engine</p>
+                <p class="h-cell__lead">We built an engine anyone can call. It flash swaps the cheap pool, sells in the rich pool, repays the first from the proceeds, all in one transaction. Callers bring no capital, only gas, and a cycle that ends without profit reverts.</p>
+              </div>
+            </div>
+            <div class="h-text__row h-text__row--three">
+              <div class="h-cell">
+                <p class="h-cell__label">Flash, Not Funded</p>
+                <p class="h-cell__body">No capital, only gas. The pools lend the size.</p>
+              </div>
+              <div class="h-cell">
+                <p class="h-cell__label">Quoted Exactly</p>
+                <p class="h-cell__body">Every cycle is simulated against the live pools before you sign.</p>
+              </div>
+              <div class="h-cell">
+                <p class="h-cell__label">Profit Or Revert</p>
+                <p class="h-cell__body">A cycle that no longer pays never lands.</p>
+              </div>
+            </div>
+          </div>
+          <div class="h-b64" aria-hidden="true">
+            <p class="h-b64__h">[B.64]</p>
+            <p class="h-b64__t">QSBzdG9jayB0b2tlbiB0cmFkZXMgaW4gbWFueSBwb29scyBhdCBvbmNlLiBFYWNoIHBvb2wgbW92ZXMgb25seSB3aGVuIHNvbWVvbmUgdHJhZGVzIGluIGl0LCBzbyBvbmUgc2hhcmUgY2FycmllcyBtYW55IHByaWNlcy4gQXJiaVN0b2NrcyBmbGFzaCBzd2FwcyB0aGUgY2hlYXAgcG9vbCwgc2VsbHMgaW4gdGhlIHJpY2ggcG9vbCBhbmQgcmVwYXlzIHRoZSBmaXJzdCBwb29sIGluIG9uZSB0cmFuc2FjdGlvbi4gTm8gY2FwaXRhbCwgb25seSBnYXMuIFByb2ZpdCBvciByZXZlcnQu</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ live facts + manual vs flash -->
+      <section class="h-sec h-facts">
+        <div class="h-box frame-corners h-box--stat">
+          <h2 class="t-display h-stat" id="stat-title"><span data-live="stocks">40</span> Stocks In <span data-live="pools">107</span> Pools, One Price.</h2>
+          <p class="h-foot" id="stat-foot"><span data-live="foot">*Uniswap v3 pools on Robinhood Chain, reading the chain now</span> <a class="h-foot__link" href="/app">(Scan)</a></p>
+        </div>
+
+        <div class="h-card h-card--wide h-race-card">
+          <div class="h-fit h-fit--race dot-grid"><div class="h-stage h-race" data-fit="1220" id="race">
+            <span class="os-label">Manual vs Flash</span>
+            <div class="os-window h-term h-term--flash">
+              <div class="os-window__bar"><span class="os-window__title">Claudeus</span><span class="os-window__meta" data-race="flash-state"></span></div>
+              <div class="h-term__body"><ol class="h-term__lines" data-race="flash" aria-live="off"></ol></div>
+            </div>
+            <div class="os-window h-term h-term--manual">
+              <div class="os-window__bar"><span class="os-window__title">Manual</span><span class="os-window__meta" data-race="manual-state"></span></div>
+              <div class="h-term__body"><ol class="h-term__lines" data-race="manual" aria-live="off"></ol></div>
+            </div>
+          </div></div>
+          <div class="h-card__foot h-race__foot">
+            <div class="h-kv">
+              <p>Flash</p>
+              <p class="h-kv__dim">Transactions 1</p>
+              <p class="h-kv__dim">Capital needed $0</p>
+            </div>
+            <div class="h-kv">
+              <p>Manual</p>
+              <p class="h-kv__dim">Transactions 3</p>
+              <p class="h-kv__dim">Capital needed <span data-race="size">the full size</span></p>
+            </div>
+            <a class="h-kv h-kv__link" href="/docs">How a cycle works</a>
+          </div>
+        </div>
+
+        <div class="h-duo">
+          <div class="h-duo__l">
+            <div class="h-fit h-fit--heat dot-grid"><div class="h-stage h-heat" data-fit="600" id="heat">
+              <span class="os-label">Spread.Heatmap</span>
+              <div class="os-window h-heat__scan" aria-hidden="true">
+                <div class="os-window__bar"><span class="os-window__title">SCAN</span></div>
+                <div class="h-heat__scanbody"><canvas class="h-dither" id="heat-dither" width="124" height="124"></canvas><span class="h-claudeus__tag">Claudeus</span></div>
+              </div>
+              <div class="os-window os-window--pink h-win--tool h-heat__ver" aria-hidden="true">
+                <div class="os-window__bar"><span class="os-window__title">Claudeus</span></div>
+                <div class="os-window__frame"><div class="os-window__body h-version__body"><p>Version 0.01<br>©2026. All rights reserved.<br>Made on Robinhood Chain.</p></div></div>
+              </div>
+              <div class="os-window h-heat__win">
+                <div class="os-window__bar"><span class="os-window__title">CLAUDEUS SCANNER</span></div>
+                <div class="h-heat__body">
+                  <p class="h-heat__line" data-heat="line">Live edge per stock, after pool fees ...</p>
+                  <p class="h-heat__chip"><span data-heat="open">0 / 40</span> OPEN</p>
+                  <div class="h-heat__grid" data-heat="grid"></div>
+                  <div class="h-heat__scale" aria-hidden="true"><span>IN BAND</span><span>0 BPS</span><span>OPEN</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+          <div class="h-duo__r">
+            <p class="h-cell__label">Built For Keepers And People</p>
+            <p class="h-cell__lead">The scanner reads every pool of every stock in one call and ranks each route by its edge after pool fees. Pick a size and the engine quotes the whole cycle exactly, then run it from the app, or point a keeper at the same quote and let it close gaps for you. Either way the rule is the same: profit or revert.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ charts -->
+      <section class="h-sec h-charts">
+        <div class="h-box frame-corners h-box--h2">
+          <h2 class="t-h2 h-charts__title">The Spread Between Pools Is Literally On The Charts.</h2>
+        </div>
+
+        <div class="h-pair">
+          <div class="h-card h-card--half">
+            <div class="h-art h-art--dots">
+              <span class="os-label">Spread vs Depth</span>
+              <div class="h-art__area">
+                <div class="h-chartwin h-chartwin--scatter"><div class="h-fit h-fit--scatter"><div class="h-stage" data-fit="400">
+                  <div class="os-window h-plot">
+                    <div class="os-window__bar"><span class="os-window__title">Spread.Depth</span></div>
+                    <div class="h-plot__body">
+                      <div class="h-plot__frame"><svg class="h-plot__svg" id="scatter" viewBox="0 0 368 300" aria-label="Each stock's spread against its pool depth" role="img"></svg></div>
+                      <p class="h-plot__x">pool depth (usd), log scale</p>
+                    </div>
+                  </div>
+                </div></div></div>
+              </div>
+            </div>
+            <div class="h-card__foot">
+              <p>Spread vs Depth</p>
+              <p class="h-kv__dim">Every stock, one point: the gap between its own pools against the liquidity behind them. Wide gaps sit where depth is thin.</p>
+            </div>
+          </div>
+          <div class="h-card h-card--half">
+            <div class="h-art h-art--dots h-art--bars">
+              <span class="os-label">Fee Bands</span>
+              <div class="h-art__area">
+                <div class="h-chartwin h-chartwin--bars"><div class="h-fit h-fit--bars"><div class="h-stage" data-fit="406">
+                  <div class="os-window h-bars">
+                    <div class="os-window__bar"><span class="os-window__title">Spread vs Fee Band (bps)</span></div>
+                    <div class="h-bars__body" id="bands"><p class="h-speed__wait" data-live-wait>reading pools ...</p></div>
+                  </div>
+                </div></div></div>
+              </div>
+            </div>
+            <div class="h-card__foot">
+              <p>Fees Set The Band</p>
+              <p class="h-kv__dim">A gap only pays once it clears the fees of every pool on the route. Bars are live spreads, the tick is each stock's cheapest fee band.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-card h-card--wide h-cost">
+          <div class="h-art h-art--dither">
+            <span class="os-label">Fee Tiers</span>
+            <div class="h-cost__area">
+              <div class="h-fit h-fit--cost"><div class="h-stage" data-fit="788">
+                <div class="os-window h-price">
+                  <div class="os-window__bar"><span class="os-window__title">FEES ON A $1,000 SWAP [USD]</span></div>
+                  <div class="h-price__cols" id="tiers">
+                    <div class="h-price__col" data-col="fee"><p class="h-price__h">pool fee ...</p></div>
+                    <div class="h-price__col" data-col="pools"><p class="h-price__h">live pools ...</p></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+          <div class="h-card__foot h-cost__foot">
+            <div class="h-statkv">
+              <p class="t-h2">$0</p>
+              <p class="h-kv__dim">Capital needed to run a cycle.</p>
+            </div>
+            <div class="h-statkv">
+              <p class="t-h2">10%</p>
+              <p class="h-kv__dim">Of profit, and nothing on a loss.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ logo + come arb with us -->
+      <section class="h-sec h-end">
+        <div class="h-box frame-corners h-box--logo">
+          <div class="h-biglogo">
+            <span class="lockup"><span class="lockup__inner"><img class="lockup__mark" src="/img/brand/mark-ink.svg" width="320" height="288" alt=""><span class="lockup__word">Claudeus</span></span></span>
+          </div>
+        </div>
+        <div class="h-box frame-corners h-box--come">
+          <div class="h-come">
+            <h2 class="t-h2 h-come__title">Come Arb With Us</h2>
+            <div class="h-come__go">
+              <svg class="cta-arrow" viewBox="0 0 56 40" width="56" height="40" aria-hidden="true"><path fill="currentColor" d="M0 4l18 16L0 36zM19 4l18 16-18 16zM38 4l18 16-18 16z"/></svg>
+              <a class="cta-link cta-link--soft h-come__link" href="/app">Launch App</a>
+            </div>
+          </div>
+        </div>
+        <div class="ascii-sep h-end__sep" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+      </section>
+    </div>
+
+
+    <!-- ============================================================ lore: how a cycle is born (terminal) -->
+    <section class="crt h-lore" aria-labelledby="h-lore-title">
+      <div class="h-wrap">
+        <h2 class="crt-title h-sech" id="h-lore-title">How A <em>Cycle</em> Is Born</h2>
+        <div class="h-lore__grid">
+          <div class="term h-lore__term" data-reveal>
+            <div class="term__bar"><span>claudeus@robinhood-chain: ~/cycle.txt</span><i class="term__dots" aria-hidden="true"></i></div>
+            <div class="term__body" id="lore">
+              <p class="prompt">cat cycle.txt</p>
+              <p>A stock token trades in several pools at once.</p>
+              <p>Each pool only moves when someone trades in it.</p>
+              <p>So the same share ends up with more than one price.</p>
+              <p class="gap" aria-hidden="true"></p>
+              <p class="prompt">claudeus quote --best</p>
+              <p class="t-phosphor" data-lore="best">reading the pools ...</p>
+              <p class="gap" aria-hidden="true"></p>
+              <p class="prompt">claudeus run</p>
+              <p>The engine borrows from the cheap pool (a flash swap),</p>
+              <p>sells in the rich pool, repays the first pool,</p>
+              <p>and keeps the difference. One transaction, no capital.</p>
+              <p class="t-amber">If the gap is gone when it lands, it reverts.</p>
+              <p class="t-ember">You lose a few cents of gas. Never the size.</p>
+            </div>
+          </div>
+          <figure class="term h-lore__card" data-reveal>
+            <div class="h-lore__mascot" id="lore-mascot" aria-hidden="true"></div>
+            <figcaption class="h-lore__cap">claudeus.exe &middot; gap acquired</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ roadmap (checklist) -->
+    <section class="crt h-road" aria-labelledby="h-road-title">
+      <div class="h-wrap">
+        <h2 class="crt-title h-sech" id="h-road-title">Roadmap</h2>
+        <p class="h-sub">Legions march in straight lines. Markets do not, so we close the gaps between them.</p>
+        <ol class="h-road__list">
+          <li class="h-road__item is-done" data-reveal="rise"><span class="h-road__box">[x]</span><span class="h-road__n">1. Engine</span><span class="h-road__t">Our own flash arbitrage engine is live on Robinhood Chain with its source verified: quotes, cycles and the 10% of profit split all run on chain.</span></li>
+          <li class="h-road__item is-done" data-reveal="rise" data-reveal-delay="60"><span class="h-road__box">[x]</span><span class="h-road__n">2. Scanner</span><span class="h-road__t">Every stock token with two or more live pools, read in one call and ranked by its edge after pool fees.</span></li>
+          <li class="h-road__item is-now" data-reveal="rise" data-reveal-delay="120"><span class="h-road__box">[~]</span><span class="h-road__n">3. $CLAUDEUS</span><span class="h-road__t">The coin launches on Pons. The buy link and the only real contract address post in the top bar on launch day.</span></li>
+          <li class="h-road__item" data-reveal="rise" data-reveal-delay="180"><span class="h-road__box">[ ]</span><span class="h-road__n">4. Keepers</span><span class="h-road__t">An open keeper that watches the scanner and runs a cycle the moment one pays, for anyone who wants to run it.</span></li>
+          <li class="h-road__item" data-reveal="rise" data-reveal-delay="240"><span class="h-road__box">[ ]</span><span class="h-road__n">5. More Pools</span><span class="h-road__t">More pool types and more quote tokens, so fewer gaps stay open for long.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================ join the legion (tap counter) -->
+    <section class="crt h-join" aria-labelledby="h-join-title">
+      <div class="h-wrap h-join__grid">
+        <div class="term h-join__card">
+          <button class="h-join__mascot" id="salute" type="button" aria-describedby="salute-hint">
+            <span class="sr-only">Salute Claudeus</span>
+          </button>
+          <p class="h-join__count" id="salute-count" aria-live="polite">0</p>
+          <p class="h-join__hint t-amber" id="salute-hint">tap the helmet to salute</p>
+        </div>
+        <div class="h-join__text">
+          <h2 class="crt-title h-sech" id="h-join-title">Join The <em>Legion</em></h2>
+          <p class="h-sub">Tap the helmet to salute. Ten salutes make you a Legionary, fifty a Centurion. Your rank stays in this browser.</p>
+          <p class="h-join__rank">rank: <span class="t-phosphor" id="salute-rank">Recruit</span></p>
+          <div class="h-join__links">
+            <a class="tbtn" href="/" data-xlink target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/></svg>follow on X</a>
+            <a class="tbtn" href="/img/brand/square-1024.png" download="claudeus.png"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.3 1h1.4v7.6l2.6-2.6 1 1L8 11.3 3.7 7l1-1 2.6 2.6zM2 13h12v1.4H2z"/></svg>save claudeus.png</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ notes band -->
+    <section class="h-blog" aria-labelledby="h-blog-label">
+      <span class="os-label os-label--teal-grey h-blog__label" id="h-blog-label">Claudeus Notes</span>
+      <div class="h-blog__content">
+        <a class="h-feature" href="/notes/anthropic-ant">
+          <span class="h-feature__img">
+            <img src="/img/ts/dither-horizontal-vermilion-pink.png" width="1920" height="1536" alt="An orange dithered scene of people at work" loading="lazy" decoding="async">
+            <span class="os-label os-label--tag h-feature__tag">News</span>
+          </span>
+          <span class="h-feature__text">
+            <span class="h-feature__title">ANT Is In The Scanner</span>
+            <span class="h-post__blurb h-feature__blurb">Anthropic listed on Nasdaq, its stock token landed on Robinhood Chain the same day, and it already trades in four pools. What that means for arbitrage.</span>
+            <span class="h-post__more">Read More</span>
+          </span>
+        </a>
+        <div class="h-posts">
+          <a class="h-post" href="/notes/introducing-claudeus">
+            <span class="h-post__title">Introducing The Claudeus Engine</span>
+            <span class="h-post__blurb">One transaction, no capital, profit or revert: why we built a public engine that gives every stock token one price.</span>
+            <span class="h-post__more">Read More</span>
+          </a>
+          <a class="h-post" href="/notes/why-stocks-drift">
+            <span class="h-post__title">Why Stocks Drift</span>
+            <span class="h-post__blurb">TL;DR: a pool only moves when someone trades in it, so the same stock ends up with several prices at once.</span>
+            <span class="h-post__more">Read More</span>
+          </a>
+          <a class="h-post" href="/notes/fee-bands">
+            <span class="h-post__title">Fee Bands: When A Gap Is Worth Closing</span>
+            <span class="h-post__blurb">Every pool charges a fee, so a small gap is not free money. Here is how to tell when a spread clears the band.</span>
+            <span class="h-post__more">Read More</span>
+          </a>
+        </div>
+      </div>
+      <div class="ascii-sep" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+    </section>
+
+    <!-- ============================================================ FAQ -->
+    <section class="crt h-faq" aria-labelledby="h-faq-title">
+      <div class="ascii-sep ascii-sep--light" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+      <div class="h-box frame-corners frame-corners--light h-box--faq">
+        <h2 class="t-h2 h-faq__title" id="h-faq-title">We Give A FAQ</h2>
+      </div>
+      <div class="h-faq__text">
+        <div class="faq">
+          <details class="faq__item" open>
+            <summary class="faq__q"><span>What Is Claudeus?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Claudeus is a public flash arbitrage app for Robinhood stock tokens on Robinhood Chain. The same stock trades in several Uniswap v3 pools at once, and those pools drift apart. The engine buys in the cheap pool and sells in the rich one in a single transaction, which pulls every pool back toward one price.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>Do I Need Capital To Run A Cycle?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>No. The engine flash swaps the first pool, sells in the next, repays the first pool from the proceeds and keeps the difference, all inside one transaction. You pay gas and nothing else, and gas on Robinhood Chain costs cents.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>Is Profit Guaranteed?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>No. Anyone can close a gap, and another bot may get there first. If the gap closes before your transaction lands, the cycle no longer pays and reverts, so nothing moves and you lose only the gas of a failed transaction. You also set a minimum you must receive, and the cycle reverts below it.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>How Are Quotes Calculated?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>The engine runs the whole cycle against live pool state in an eth_call before you sign: every hop, every pool fee and the price impact of your size. The number you see is what the pools would pay at that block, not an estimate from mid prices.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>What Does Claudeus Charge?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>10% of the profit of a cycle goes to the protocol treasury and 90% goes to you. Nothing is charged on the size, and a cycle without profit reverts, so it costs you only gas. The fee can never be set above 20% of profit.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>Which Stocks And Pools Does It Cover?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Every Robinhood stock token with two or more live Uniswap v3 pools: right now <span data-live="stocks">40</span> stocks across <span data-live="pools">107</span> live pools, paired with USDG or WETH at the 0.01, 0.05, 0.30 and 1.00% fee tiers. Tokens are matched by their contract code, never by ticker, so lookalike tokens are ignored.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>Can I Arb ANT, The Anthropic Stock Token?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Yes. ANT is a Robinhood stock token like the others and passes the same contract code check, so the engine accepts it. Our scan of Nov 21, 2026 found it in four pools. The usual rules apply: a gap has to beat the fees on its path, another bot can take it first, and a cycle that no longer pays reverts and costs gas. The details are in <a href="/notes/anthropic-ant">the ANT note</a>.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>Can I Launch A Coin Through Claudeus?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Yes, by reply on X. Link your X account to your wallet on the <a href="/launch">Launch</a> page, burn 10,000 $CLAUDEUS for a launch credit, then reply to our account with the name and ticker. The coin launches on Pons, the answer comes back with a short video, and the coin's creator fee goes to your wallet. Launching opens once $CLAUDEUS is live; the page says whether it is open.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>Why Do Prices Drift Between Pools?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>A pool only moves when someone trades in it. A buyer in the USDG pool pushes that price up while the WETH pool stays where it was, and every move in ETH shifts all WETH prices at once. Fee tiers leave a band where a gap is real but too small to pay for closing.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>Who Holds The Funds?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Nobody. The engine holds no funds between transactions: every cycle starts and ends with a zero balance. It only accepts canonical Uniswap v3 pools and real stock tokens, and the owner can pause new cycles or set the fee within its cap, but can never move your funds. The <a href="/security">Security</a> page lists every power the owner has.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>What Is $CLAUDEUS?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>The Claudeus coin. It has not launched yet: the $CLAUDEUS button and Copy CA in the top bar read SOON until it does, and on launch day they carry its buy page on Pons and its only real contract address. Any address that claims to be $CLAUDEUS before then is not ours.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span>How Do I Get Started Or Ask A Question?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Open the <a href="/app">app</a> and pick a stock: the scanner shows every route with its edge, and quotes work without a wallet. Connect one to run a cycle. For anything else, message <a href="/" data-xlink target="_blank" rel="noopener noreferrer">Claudeus on X</a>.</p></div>
+          </details>
+        </div>
+        <div class="h-faq__side" aria-hidden="true">
+          <div class="h-b64 h-b64--faq">
+            <p class="h-b64__h">[B.64]</p>
+            <p class="h-b64__t">QXJiaVN0b2Nrczogb25lIHRyYW5zYWN0aW9uLCB6ZXJvIGNhcGl0YWwsIHRlbiBwZXJjZW50IG9mIHByb2ZpdCBhbmQgbm90aGluZyBvbiBhIGxvc3MuIFF1b3RlcyBhcmUgZXhhY3QgYmVjYXVzZSB0aGUgZW5naW5lIHJ1bnMgdGhlIHdob2xlIGN5Y2xlIGJlZm9yZSBhbnlvbmUgc2lnbnMuIEV2ZXJ5IHN0b2NrLCBvbmUgcHJpY2Uu</p>
+          </div>
+          <div class="h-faq__mark frame-corners frame-corners--light"><img src="/img/brand/mark-light.svg" width="320" height="288" alt=""></div>
+        </div>
+      </div>
+      <div class="ascii-sep ascii-sep--light h-faq__sep" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+    </section>
+
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

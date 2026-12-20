@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Manifesto</title>
+  <meta name="description" content="Why tokenised stocks drift apart across pools, and why closing the gap should be open, capital-free and permissionless.">
+  <link rel="canonical" href="https://claudeus.app/manifesto">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Manifesto">
+  <meta property="og:description" content="Why tokenised stocks drift apart across pools, and why closing the gap should be open, capital-free and permissionless.">
+  <meta property="og:url" content="https://claudeus.app/manifesto">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Manifesto">
+  <meta name="twitter:description" content="Why tokenised stocks drift apart across pools, and why closing the gap should be open, capital-free and permissionless.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+</head>
+<body data-page="manifesto" data-ground="teal">
+  <header data-shell="nav"></header>
+  <main id="main" class="mf">
+    <div class="mf__spacer" aria-hidden="true"></div>
+    <figure class="mf__hero">
+      <img src="/img/ts/manifesto-punchcard-cube.png" width="1640" height="1344" alt="A pink punch card with columns of digits under a black wireframe of stacked cubes" fetchpriority="high">
+    </figure>
+
+    <header class="mf__headline">
+      <div class="mf__spacer" aria-hidden="true"></div>
+      <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+      <h1 class="t-display mf__title">Arbitrage As Plumbing: One Price</h1>
+      <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+      <div class="mf__spacer mf__spacer--20" aria-hidden="true"></div>
+    </header>
+
+    <section class="mf-block" aria-labelledby="mf-mission">
+      <p class="pg-label" id="mf-mission">Our Mission</p>
+      <h2 class="mf-block__lead">Our mission is to give every tokenised stock one price<a class="pg-fn" href="#note-1" aria-label="Note 1">¹</a> by turning arbitrage into public plumbing<a class="pg-fn" href="#note-2" aria-label="Note 2">²</a>: one transaction, no capital, open to anyone<a class="pg-fn" href="#note-3" aria-label="Note 3">³</a>.</h2>
+    </section>
+
+    <section class="mf-block" aria-labelledby="mf-many">
+      <p class="pg-label" id="mf-many">The Same Stock, Many Prices</p>
+      <div class="mf-block__body">
+        <p>A stock token on Robinhood Chain does not trade in one place. NVDA, GLD, SPY and the rest each sit in several Uniswap v3 pools at once: against USDG, a dollar, and against WETH, at fee tiers of 0.01, 0.05, 0.30 and 1.00%. Every pool keeps its own price, and nothing ties them together.</p>
+        <p>A scan of every pool on Sep 18, 2026 found 49 stocks trading in 136 live pools, with gaps between a stock's own pools of 1 to 101 basis points<a class="pg-fn" href="#note-4" aria-label="Note 4">⁴</a>. It is the same token in every pool, backed by the same share. That should tell us something: the gap is not news about the company. <span class="pg-hl">It is a leak in the plumbing.</span></p>
+      </div>
+    </section>
+
+    <div class="mf-split">
+      <figure class="mf-split__fig">
+        <div class="mf-split__frame">
+          <img src="/img/ts/manifesto-model-t-1903.png" width="640" height="515" alt="A 1903 photograph of two women driving an early Ford motor car" loading="lazy">
+        </div>
+        <figcaption class="mf-split__cap">1903 Ford Model T</figcaption>
+      </figure>
+      <section class="mf-block" aria-labelledby="mf-carriage">
+        <p class="pg-label" id="mf-carriage">Horseless Carriages</p>
+        <div class="mf-block__body">
+          <p>Early cars were built as horseless carriages: the familiar carriage with a motor where the horse had been, down to the high seat and the whip socket. New technology usually arrives in the shape of the thing it replaces before it finds its own form.</p>
+          <p>Tokenised stocks arrived the same way. The share moved on chain, but the market around it arrived as a set of separate venues, each pool its own small exchange<a class="pg-fn" href="#note-5" aria-label="Note 5">⁵</a>. Off chain, venues are wired together by brokers that route to the best price and by desks that lean on any quote that strays. On chain, the wiring is missing.</p>
+          <p>So every trade moves one pool and leaves the others behind. A buyer lifts the USDG pool and the WETH pool never hears of it. ETH moves, and every WETH pool reprices while the USDG pools stand still. A new listing opens as a one-sided position at the price it was placed, and stays there until somebody trades it<a class="pg-fn" href="#note-6" aria-label="Note 6">⁶</a>.</p>
+          <p>Arbitrage is the wire. Buy where the stock is cheap, sell where it is rich, and the two prices meet.</p>
+          <p>This is the opportunity: arbitrage as plumbing, not as a private trade.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="mf-block" aria-labelledby="mf-open">
+      <p class="pg-label" id="mf-open">Open By Default</p>
+      <div class="mf-block__body">
+        <p>Today, closing a gap takes things most people do not have: capital parked on both sides, a bot watching every block, and the patience to split one idea into three transactions. So the gaps are either left open, or closed by a few who keep the whole spread.</p>
+        <p>A flash cycle removes all three. The engine takes the first leg from the cheap pool itself, sells in the rich pool, pays the first pool back from the proceeds and keeps what is left. It all happens inside one transaction, so there is nothing to fund and nothing to hold<a class="pg-fn" href="#note-7" aria-label="Note 7">⁷</a>. The caller pays gas and nothing else.</p>
+        <p>Safety is what makes it public. <span class="pg-hl">A cycle that does not end in profit reverts</span>, so the worst case is the gas of a failed transaction. The quote is an eth_call anyone can make against live pool state before anyone signs. The engine only touches canonical Uniswap v3 pools and real Robinhood stock tokens, and it holds nothing between transactions. When the rules are this small, anyone can check them, and anyone can run them.</p>
+      </div>
+    </section>
+
+    <section class="mf-block" aria-labelledby="mf-plan">
+      <p class="pg-label" id="mf-plan">A Plan For One Price</p>
+      <div class="mf-block__body">
+        <p>We are building the pipe in three steps:</p>
+        <div class="mf-steps">
+          <div class="mf-step">
+            <p class="pg-label">Step One</p>
+            <h3>The engine is live: a flash cycle over two to <span data-fact="maxHops">4</span> pools that pays its caller <span data-fact="keepPct">90%</span> of the profit and takes nothing on a loss<a class="pg-fn" href="#note-8" aria-label="Note 8">⁸</a>.</h3>
+          </div>
+          <div class="mf-step">
+            <p class="pg-label">Step Two</p>
+            <h3>The scan and the quote are in the open: anyone can see every gap and its exact size before they run it, in the app and on the oracle page.</h3>
+          </div>
+          <div class="mf-step">
+            <p class="pg-label">Step Three</p>
+            <h3>Hand the pipe to everyone, people, bots and keepers alike, until every stock on the chain trades at one price.</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mf__spacer mf__spacer--80" aria-hidden="true"></div>
+    <div class="mf__headline">
+      <p class="t-display mf__closer">Every Stock, One Price.</p>
+    </div>
+    <div class="mf__spacer mf__spacer--100" aria-hidden="true"></div>
+
+    <section class="mf-block mf-block--appendix" aria-labelledby="mf-appendix">
+      <p class="pg-label" id="mf-appendix">Appendix:</p>
+      <ol class="mf-notes">
+        <li id="note-1">One price within the fees of its pools. A gap smaller than the fees on its path is not an arbitrage, so it stays. See <a href="/notes/fee-bands">Inside The Fee Band</a>.</li>
+        <li id="note-2">Plumbing: a public function anyone can call and nobody has to babysit, that does one thing and reverts when it cannot.</li>
+        <li id="note-3">No allow list, no account, no deposit. The engine is a contract; the app is one way to call it.</li>
+        <li id="note-4">A scan of every live pool on Sep 18, 2026. A pool counts as live when both of its sides hold at least <span data-fact="minSideUsd">$200</span>. The app reads the same pools live, every few seconds.</li>
+        <li id="note-5">Uniswap v3 pools are separate contracts. Each prices its own reserves along its own curve and never reads another pool.</li>
+        <li id="note-6">A one-sided position holds only the stock, placed in a price range above the market, so it can only sell. See <a href="/notes/why-stocks-drift">Why Stocks Drift</a>.</li>
+        <li id="note-7">The engine swaps with the first pool and pays it last, from inside that pool's own callback. The first pool lends the first leg for the length of the transaction.</li>
+        <li id="note-8">The protocol keeps <span data-fact="feePct">10%</span> of the profit, never a share of the size. The contract caps the fee at <span data-fact="maxFeePct">20%</span>.</li>
+      </ol>
+    </section>
+  </main>
+  <div class="ascii-sep pg-marks" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  <footer data-shell="footer"></footer>
+</body>
+</html>

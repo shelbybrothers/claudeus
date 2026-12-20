@@ -1,0 +1,21 @@
+node_modules
+reference/
+contracts/out
+contracts/cache
+contracts/fork-state.json
+contracts/deployments.pending.json
+contracts/broadcast/**/dry-run
+contracts/.keeper.key
+contracts/*-reference.sh
+contracts/script/*-reference.sh
+.env*
+.DS_Store
+.vercel
+.data
+# kept on the owner's machine only, out of the public repo
+marketing/
+SPEC.md
+docs/
+img/ts/
+tools/fidelity.mjs
+tools/brand-deny.json

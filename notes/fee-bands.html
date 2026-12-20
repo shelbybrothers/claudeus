@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claudeus · Inside The Fee Band</title>
+  <meta name="description" content="A cycle pays each pool's fee, so a spread is only an arbitrage when it beats the sum of the fees on its path. The rule, worked examples and what closes a gap.">
+  <link rel="canonical" href="https://claudeus.app/notes/fee-bands">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Claudeus">
+  <meta property="og:title" content="Claudeus · Inside The Fee Band">
+  <meta property="og:description" content="A cycle pays each pool's fee, so a spread is only an arbitrage when it beats the sum of the fees on its path. The rule, worked examples and what closes a gap.">
+  <meta property="og:url" content="https://claudeus.app/notes/fee-bands">
+  <meta property="og:image" content="https://claudeus.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claudeus · Inside The Fee Band">
+  <meta name="twitter:description" content="A cycle pays each pool's fee, so a spread is only an arbitrage when it beats the sum of the fees on its path. The rule, worked examples and what closes a gap.">
+  <meta name="twitter:image" content="https://claudeus.app/og.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0c0a09">
+  <link rel="preload" href="/fonts/die-grotesk-c-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/die-grotesk-c-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/lisaterminal-paper-2x3y-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+</head>
+<body data-page="note" data-ground="teal-grey">
+  <header data-shell="nav"></header>
+  <nav class="nt-back" aria-label="Back">
+    <a href="/"><span class="nt-back__mark" aria-hidden="true">∵</span>Back</a>
+    <span aria-hidden="true"><span class="nt-back__mark">⩆</span></span>
+  </nav>
+  <main id="main" class="nt">
+    <figure class="nt-cover nt-cover--art nt-cover--pantheon">
+      <img src="/img/art/pantheon-1400.webp" width="1417" height="1820" alt="Interior of the Pantheon, Rome by Giovanni Paolo Panini: the coffered dome and its open oculus" fetchpriority="high">
+      <figcaption class="art-credit"><em>Interior of the Pantheon, Rome</em>, Giovanni Paolo Panini, 1747. The Cleveland Museum of Art, Open Access</figcaption>
+    </figure>
+
+    <header class="nt-head">
+      <div class="pg-hash frame-corners frame-corners--top" aria-hidden="true"></div>
+      <div class="nt-head__meta">
+        <span class="nt-tag">Mechanics</span>
+        <time class="nt-date" datetime="2026-09-19">Sep 19, 2026</time>
+      </div>
+      <h1 class="t-display nt-title">Inside The Fee Band</h1>
+      <div class="pg-hash frame-corners frame-corners--bottom" aria-hidden="true"></div>
+    </header>
+
+    <article class="nt-body">
+      <p class="nt-byline"><em>The Claudeus desk</em></p>
+      <p><strong>TL;DR: every hop of a cycle pays its pool's fee. A gap only pays when it is wider than the sum of those fees. We call that sum the fee band.</strong></p>
+      <p>A gap between two pools looks like free money. Usually it is not. Buy the stock in the cheap pool and you pay that pool's fee on the way in; sell it in the rich pool and you pay that pool's fee on the way out. If the gap is smaller than the two fees together, the cycle loses, however wide the gap looks on a chart.</p>
+
+      <h2>The Rule</h2>
+      <p>At mid prices, a two-pool cycle pays when the gross gap beats the band:</p>
+      <p><code>gap &gt; fee(buy pool) + fee(sell pool)</code></p>
+      <p>A stock quoted in USDG in one pool and in WETH in the other needs a third hop, through the WETH/USDG pool, so its band gets one more fee: 0.01%, or 1 basis point. Four-hop routes add the fees of every pool they touch. The band for each pair of tiers:</p>
+      <div class="nt-table">
+        <table>
+          <thead>
+            <tr><th scope="col">Path</th><th scope="col" class="num">Band, same quote</th><th scope="col" class="num">Band, cross quote</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0.05% and 0.05%</td><td class="num">10 bps</td><td class="num">11 bps</td></tr>
+            <tr><td>0.05% and 0.30%</td><td class="num">35 bps</td><td class="num">36 bps</td></tr>
+            <tr><td>0.30% and 0.30%</td><td class="num">60 bps</td><td class="num">61 bps</td></tr>
+            <tr><td>0.30% and 1.00%</td><td class="num">130 bps</td><td class="num">131 bps</td></tr>
+            <tr><td>1.00% and 1.00%</td><td class="num">200 bps</td><td class="num">201 bps</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The exact condition multiplies instead of adding: the cycle pays when the sell price over the buy price, times one minus each fee on the path, is more than one. For fees this small the two agree to a fraction of a basis point, and the engine's quote settles it exactly anyway.</p>
+
+      <h2>Worked Examples</h2>
+      <p>Three routes from the snapshot of Sep 18, 2026, at mid prices:</p>
+      <figure class="nt-fig">
+        <svg viewBox="0 0 480 236" role="img" aria-labelledby="nt3-fig-title">
+          <title id="nt3-fig-title">Gap against fee band for three routes: NVDA gap 101.3 against a band of 105, AAPL gap 6.5 against 11, GLD gap 35.1 against 35</title>
+          <path class="f-rule" d="M110 208H470M110 208V214M191.8 208V214M273.5 208V214M355.3 208V214M437 208V214"/>
+          <rect class="f-band" x="110" y="22" width="343.6" height="22"/>
+          <rect class="f-band" x="110" y="86" width="36" height="22"/>
+          <rect class="f-band" x="110" y="150" width="114.5" height="22"/>
+          <rect class="f-gap" x="440.3" y="14" width="2" height="38"/>
+          <rect class="f-gap" x="130.3" y="78" width="2" height="38"/>
+          <rect class="f-gap" x="223.8" y="142" width="2" height="38"/>
+          <text x="0" y="38">NVDA</text>
+          <text x="0" y="102">AAPL</text>
+          <text x="0" y="166">GLD</text>
+          <text x="110" y="68" class="f-sm">gap 101.3 · band 105 · no trade</text>
+          <text x="110" y="132" class="f-sm">gap 6.5 · band 11 · no trade</text>
+          <text x="110" y="196" class="f-sm">gap 35.1 · band 35 · on the edge</text>
+          <text x="110" y="228" text-anchor="middle" class="f-sm">0</text>
+          <text x="191.8" y="228" text-anchor="middle" class="f-sm">25</text>
+          <text x="273.5" y="228" text-anchor="middle" class="f-sm">50</text>
+          <text x="355.3" y="228" text-anchor="middle" class="f-sm">75</text>
+          <text x="437" y="228" text-anchor="middle" class="f-sm">100 bps</text>
+        </svg>
+        <figcaption>Pink bar: the fee band of the route. Ink mark: the gross gap. A route pays only when the mark sits past the end of the bar.</figcaption>
+      </figure>
+      <h3>The widest gap is not a trade</h3>
+      <p>NVDA's widest gap ran from its WETH 1.00% pool at $220.253 to its WETH 0.05% pool at $222.485: 101.3 basis points, one of the two widest spreads in the snapshot. The band for that path is 1.00% plus 0.05%, or 105 basis points. At the mid price the cycle loses about 4.7 basis points before gas. And the 1.00% pool held under $6,000 of stock, so there was little to buy anyway.</p>
+      <h3>A small gap across quotes</h3>
+      <p>AAPL traded at $335.233 in its USDG 0.05% pool and at $335.450 in its WETH 0.05% pool, a gap of 6.5 basis points. Crossing from USDG to WETH and back costs three fees: 5, 5 and 1, or 11 basis points. The cycle loses about 4.5 basis points at the mid.</p>
+      <h3>Right on the edge</h3>
+      <p>GLD's WETH 0.30% pool priced it at $400.427 and its WETH 0.05% pool at $401.833: a gap of 35.1 basis points against a band of 35. At the mid price the cycle was ahead by less than a hundredth of a basis point, in a pool holding about $2,000 a side. Any real size would have moved the thin pool enough to erase it.</p>
+      <p>Across the snapshot, the best route of 48 of the 49 stocks sat inside its band, and GLD sat on the line. That is what a settled market looks like: gaps everywhere, none worth closing.</p>
+
+      <h2>When The Band Breaks</h2>
+      <p>Gaps open past the band when something moves one pool and not its neighbours: a large trade, a move in ETH, a one-sided launch position meeting its first buyer. That is when a cycle pays, and it pays only until the prices are pushed back to the edge of the band.</p>
+      <p>Our fork tests show it to the basis point. We pushed NVDA's USDG 0.05% pool out of line until its gap to the USDG 0.30% pool was 201.3 basis points, then ran a cycle. Afterwards the gap was 35.1: the band for a 0.05% plus 0.30% path is 35. A four-hop route through both quotes, with a band of 70, ended at 70.3.</p>
+      <p>Arbitrage does not make prices equal. It makes them agree to within their fees.</p>
+
+      <h2>Size, Impact And Gas</h2>
+      <p>The mid-price edge is the best case: the first dollar. Every dollar you cycle pushes the two pools toward each other, so the edge shrinks as the size grows, and at some size the next dollar loses. The app looks for that size. It quotes a grid of sizes from $25 to $25,000 with the engine, then refines around the best one.</p>
+      <p>Then comes gas. In our fork tests a two-hop cycle used 330,171 to 356,890 gas, a three-hop cycle 548,848 and a four-hop cycle 604,661. The profit has to clear that too. Last comes the protocol fee: <span data-fact="feePct">10%</span> of what is left, so you keep <span data-fact="keepPct">90%</span>.</p>
+      <h5>Nuance</h5>
+      <ul>
+        <li>Snapshot figures are from Sep 18, 2026. Live gaps move every block; the app shows them as they are.</li>
+        <li>A quote is exact for the state it was made against. If the pools move before your transaction lands, the engine runs the whole cycle again and reverts when it no longer pays.</li>
+        <li>Profit is never guaranteed. Other bots read the same pools, and the first transaction to land takes the gap.</li>
+      </ul>
+      <div class="nt-more">
+        <a class="btn" href="/app">Launch App</a>
+        <a class="btn btn--light" href="/notes/why-stocks-drift">Why Stocks Drift</a>
+      </div>
+    </article>
+
+    <div class="ascii-sep pg-marks" aria-hidden="true"><span>∵ ⩆</span><span>⩆ ∵</span></div>
+  </main>
+  <footer data-shell="footer"></footer>
+</body>
+</html>
