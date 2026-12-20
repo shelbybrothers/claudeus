@@ -35,12 +35,12 @@ export const BRAND = Object.freeze({
   tagline: 'Every stock, one price.',
 });
 
-// $CLAUDEUS has not launched: ca and buyUrl are blank, so the buy control and Copy CA show their SOON state and
-// launch by reply (api/_lcfg.mjs) stays closed. Fill both on launch day and every surface goes live with no other change.
+// $CLAUDEUS is live (launched on ponsfamily.com). Blank ca and buyUrl again and the buy control and Copy CA go back to
+// their SOON state and launch by reply (api/_lcfg.mjs) closes; filled, every surface is live with no other change.
 export const TOKEN = Object.freeze({
   symbol: 'CLAUDEUS',
-  ca: '',
-  buyUrl: '',
+  ca: '0x428bc1D84dF0651C75B187f5Fd6531bEdeb35B47',
+  buyUrl: 'https://ponsfamily.com/launchpad/0x428bc1d84df0651c75b187f5fd6531bedeb35b47',
   launchpad: 'https://ponsfamily.com',
 });
 export const TOKEN_CA_BLANK = 'CA posts here at launch';
